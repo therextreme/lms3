@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMS Senior Associate & Training Coordinator - Google Operations Center (GBO) Crash Course</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --secondary: #5f6368;
+      --success: #1e8e3e;
+      --success-light: #e6f4ea;
+      --warning: #f9ab00;
+      --warning-light: #fef7e0;
+      --danger: #d93025;
+      --danger-light: #fce8e6;
+      --purple: #9334e6;
+      --purple-light: #f3e8fd;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #202124;
+      --text-muted: #5f6368;
+      --border: #dadce0;
+      --shadow-sm: 0 1px 2px 0 rgba(60,64,67,0.1), 0 1px 3px 1px rgba(60,64,67,0.08);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 25px -5px rgba(60,64,67,0.15), 0 8px 10px -6px rgba(60,64,67,0.1);
+      --radius: 12px;
+      --font-main: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --primary: #8ab4f8;
+      --primary-hover: #aecbfa;
+      --primary-light: #172b4d;
+      --secondary: #9aa0a6;
+      --success: #81c995;
+      --success-light: #0f3822;
+      --warning: #fdd663;
+      --warning-light: #3f3102;
+      --danger: #f28b82;
+      --danger-light: #3c1613;
+      --purple: #c58af9;
+      --purple-light: #2c164d;
+      --bg: #121214;
+      --card-bg: #1e1f23;
+      --text: #e8eaed;
+      --text-muted: #9aa0a6;
+      --border: #3c4043;
+      --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.5);
+      --shadow-md: 0 4px 8px 0 rgba(0,0,0,0.6);
+      --shadow-lg: 0 10px 30px 0 rgba(0,0,0,0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Header */
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-google {
+      background: linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+    }
+
+    .role-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(0,0,0,0.05);
+    }
+
+    .nav-btn.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .countdown-box {
+      background: var(--warning-light);
+      color: #925100;
+      border: 1px solid var(--warning);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    [data-theme="dark"] .countdown-box {
+      color: #ffd269;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 850px;
+    }
+
+    .pivot-highlight {
+      background: var(--success-light);
+      border: 1px solid var(--success);
+      color: var(--success);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* SLIDE DECK VIEW STYLING */
+    .slide-deck-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slide-viewport {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      min-height: 580px;
+      padding: 36px;
+      position: relative;
+    }
+
+    .slide-progress-bar-container {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .slide-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--purple));
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    .slide-content-pane {
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .slide-content-pane.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .slide-category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .slide-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .slide-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .slide-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .slide-body {
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    /* Grid layouts for slides */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card ul {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    /* Callout & Speaker Note Boxes */
+    .speaker-notes {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 24px;
+      font-size: 0.9rem;
+    }
+
+    .speaker-notes h5 {
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pro-tip {
+      background: var(--warning-light);
+      border-left: 4px solid var(--warning);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 0.88rem;
+    }
+
+    [data-theme="dark"] .pro-tip {
+      color: #ffd269;
+    }
+
+    .pro-tip strong {
+      color: #925100;
+    }
+
+    [data-theme="dark"] .pro-tip strong {
+      color: #fdd663;
+    }
+
+    /* Slide Controls */
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slide-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .slide-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .slide-btn:disabled {
+      background: var(--border);
+      cursor: not-allowed;
+      color: var(--text-muted);
+    }
+
+    .slide-jump-select {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* SCHEDULE VIEW */
+    .schedule-header {
+      margin-bottom: 24px;
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .day-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-badge {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-d1 { background: #e8f0fe; color: #1a73e8; }
+    .badge-d2 { background: #fef7e0; color: #b06000; }
+    .badge-d3 { background: #fce8e6; color: #c5221f; }
+    .badge-d4 { background: #e6f4ea; color: #137333; }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .task-item:hover {
+      border-color: var(--border);
+    }
+
+    .task-checkbox {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .task-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .task-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* GUIDE / MANUAL VIEW */
+    .guide-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .guide-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .guide-sidebar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: sticky;
+      top: 80px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+
+    .guide-nav-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guide-nav-item {
+      display: block;
+      padding: 8px 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      transition: all 0.2s;
+    }
+
+    .guide-nav-item:hover, .guide-nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .guide-content {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+
+    .guide-chapter {
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guide-chapter h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-chapter h4 {
+      font-size: 1.15rem;
+      margin: 20px 0 10px 0;
+      color: var(--text);
+    }
+
+    .guide-chapter p {
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.88rem;
+    }
+
+    .guide-table th, .guide-table td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .guide-table th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* SIMULATOR / TICKET LAB VIEW */
+    .simulator-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .ticket-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .ticket-meta {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .ticket-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-p1 { background: var(--danger-light); color: var(--danger); }
+    .badge-p2 { background: var(--warning-light); color: #b06000; }
+    .badge-p3 { background: var(--primary-light); color: var(--primary); }
+
+    .ticket-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .ticket-user-query {
+      background: var(--card-bg);
+      border-left: 3px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 12px 0 18px 0;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .ticket-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .feedback-correct {
+      background: var(--success-light);
+      border: 1px solid var(--success);
+      color: #0b5321;
+    }
+
+    .feedback-wrong {
+      background: var(--danger-light);
+      border: 1px solid var(--danger);
+      color: #8c1b11;
+    }
+
+    /* HTML SANDBOX VIEW */
+    .sandbox-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-height: 550px;
+    }
+
+    @media (max-width: 850px) {
+      .sandbox-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-pane, .preview-pane {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .code-editor {
+      width: 100%;
+      flex: 1;
+      min-height: 380px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1e1e1e;
+      color: #d4d4d4;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .preview-box {
+      width: 100%;
+      flex: 1;
+      min-height: 380px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      background: #ffffff;
+      color: #202124;
+      overflow-y: auto;
+    }
+
+    .sandbox-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .preset-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* INTERVIEW Q&A VIEW */
+    .qa-accordion {
+      margin-top: 16px;
+    }
+
+    .qa-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: var(--card-bg);
+      transition: background 0.2s;
+      gap: 12px;
+    }
+
+    .qa-header:hover {
+      background: var(--bg);
+    }
+
+    .qa-question {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qa-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .qa-icon {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .qa-item.open .qa-icon {
+      transform: rotate(180deg);
+    }
+
+    .qa-body {
+      display: none;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .qa-item.open .qa-body {
+      display: block;
+    }
+
+    .star-block {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .star-step {
+      background: var(--card-bg);
+      border-left: 3px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .star-label {
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    /* FLASHCARDS & QUIZ VIEW */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .flashcard {
+      background-color: transparent;
+      height: 220px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .flashcard-front {
+      background: var(--card-bg);
+      color: var(--text);
+    }
+
+    .flashcard-front h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .flashcard-front p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard-back {
+      background: var(--primary-light);
+      color: var(--text);
+      transform: rotateY(180deg);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Print / Utility */
+    @media print {
+      header, .slide-controls, .theme-toggle-btn, .nav-tabs {
+        display: none !important;
+      }
+      .view-section {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="header-container">
+      <div class="brand-group">
+        <span class="badge-google">Google</span>
+        <div class="role-title">
+          <span>Learning Systems Senior Associate</span>
+          <span class="tag-pill">Intellum &bull; GBO</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" onclick="switchView('slides')">🖥️ PPT Slides</button>
+        <button class="nav-btn" onclick="switchView('schedule')">📅 4-Day Crash Plan</button>
+        <button class="nav-btn" onclick="switchView('guide')">📚 Knowledge Manual</button>
+        <button class="nav-btn" onclick="switchView('simulator')">🛠️ Ticket Lab</button>
+        <button class="nav-btn" onclick="switchView('sandbox')">💻 HTML5 Sandbox</button>
+        <button class="nav-btn" onclick="switchView('interview')">🎯 15 STAR Q&As</button>
+        <button class="nav-btn" onclick="switchView('flashcards')">🎴 Flashcards & Quiz</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="countdown-box">
+          ⏳ Interview in 3-4 Days
+        </div>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-content">
+        <h1>Learning Systems Senior Associate & Training Coordinator (GBO)</h1>
+        <p>Your comprehensive, zero-to-hero study companion built specifically to crack the <strong>Google Operations Center (GOC)</strong> interview. Designed for learners with no coding background—covering the Intellum LMS platform, course building, technical case troubleshooting, basic HTML/HTML5, and Google STAR behavioral interviews.</p>
+        <div class="pivot-highlight">
+          ⭐ <strong>Your Winning Mindset:</strong> You do NOT need to be a software developer! This role is about structured systems thinking, rigorous quality assurance, customer-first ticket troubleshooting, and clear stakeholder communication.
+        </div>
+      </div>
+    </div>
+
+    <!-- Executive Quick-Reference Cheat Sheet -->
+    <div style="background: var(--card-bg); border: 2px solid var(--primary); border-radius: var(--radius); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <h3 style="color: var(--primary); font-size: 1.25rem; display: flex; align-items: center; gap: 8px;">
+          ⚡ At-A-Glance Executive Cheat Sheet & 4-Day Strategy Playbook
+        </h3>
+        <span style="font-size: 0.8rem; background: var(--primary-light); color: var(--primary); font-weight: 700; padding: 4px 10px; border-radius: 20px;">
+          Fast Track Preparation
+        </span>
+      </div>
+
+      <div class="grid-2">
+        <!-- 4-Day High-Level Strategy -->
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
+          <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text);">⏱️ Your 4-Day Crash Roadmap</h4>
+          <ul style="font-size: 0.88rem; padding-left: 18px; line-height: 1.6; color: var(--text);">
+            <li><strong>Day 1 (LMS Foundations & Intellum):</strong> Master the core hierarchy: <em>Collection &rarr; Learning Path &rarr; Course/Activity &rarr; Component</em>; memorize the role scope.</li>
+            <li><strong>Day 2 (Course Building & SCORM):</strong> Understand e-learning standards (SCORM 1.2 vs 2004 vs xAPI); learn completion tracking, prerequisites, and versioning.</li>
+            <li><strong>Day 3 (Troubleshooting & HTML5):</strong> Master the <strong>5-Step Troubleshooting Protocol</strong>; practice fixing iframes/tags in the <strong>HTML5 Sandbox</strong> and solving cases in the <strong>Ticket Lab</strong>.</li>
+            <li><strong>Day 4 (Interview Mastery & Mock):</strong> Rehearse all 15 STAR answers out loud; master the <strong>3P Daily Update</strong> format (Progress, Plans, Problems).</li>
+          </ul>
+        </div>
+
+        <!-- 60-Second Elevator Pitch Copy Box -->
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <h4 style="font-size: 0.95rem; color: var(--text);">🎙️ Your 60-Second Elevator Pitch</h4>
+              <button class="copy-btn" onclick="copyToClipboard('elevatorPitchText', this)">📋 Copy Pitch</button>
+            </div>
+            <p id="elevatorPitchText" style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); font-style: italic;">
+              "I am an operations and systems specialist with a strong focus on technical workflow execution, user support, and structured process improvement. Over my career, I've managed enterprise digital platforms where attention to detail, quality assurance, and customer-first problem solving were essential. I have hands-on experience structuring content, building multi-stage learning paths, managing SCORM/HTML5 digital assets, and diagnosing root causes behind user access, completion tracking, and display issues. What excites me most about this Learning Systems Senior Associate role supporting GBO on Intellum is the opportunity to partner with the gTech Learning team to deliver seamless training experiences, maintain airtight content operations, and streamline support workflows at Google scale."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Tools & Templates Strip -->
+      <div style="margin-top: 14px; background: var(--primary-light); border-radius: 8px; padding: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="font-size: 0.88rem; color: var(--text);">
+          <strong>🔑 Key Buzzwords for the Interview:</strong> <em>Intellum/Exceed architecture &bull; Dynamic Audiences &bull; SCORM 1.2 vs 2004 &bull; LMSCommit & LMSFinish &bull; Root Cause Analysis (RCA) &bull; 3P Project Updates (Progress, Plans, Problems) &bull; Responsive Iframe Embedding</em>
+        </div>
+        <button class="slide-btn" style="padding: 6px 14px; font-size: 0.8rem;" onclick="switchView('interview')">Go to 15 STAR Q&As &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: INTERACTIVE PRESENTATION SLIDES    -->
+    <!-- ========================================== -->
+    <section id="slides-view" class="view-section active">
+      <div class="slide-deck-container">
+        <!-- Progress Bar -->
+        <div class="slide-progress-bar-container">
+          <div class="slide-progress-bar" id="slideProgressBar"></div>
+        </div>
+
+        <!-- Slide Viewport -->
+        <div class="slide-viewport">
+
+          <!-- SLIDE 1: Role Overview & Scope -->
+          <div class="slide-content-pane active" id="slide-1">
+            <div class="slide-header">
+              <span class="slide-category">Slide 01 &bull; Executive Role Overview</span>
+              <span class="slide-number">1 / 10</span>
+            </div>
+            <h2 class="slide-title">Decoding Your Role: Learning Systems Senior Associate (GBO)</h2>
+            <p class="slide-subtitle">Understanding what Google Operations Center (GOC) and the gTech Learning team expect from you on Day 1.</p>
+            
+            <div class="grid-2">
+              <div class="card">
+                <h4>🎯 The 4 Core Pillars of Your Job</h4>
+                <ul>
+                  <li><strong>Course & Path Architecture:</strong> Uploading, assembling, and organizing training modules, e-learnings, videos, and quizzes into structured Learning Paths.</li>
+                  <li><strong>Intellum Technical Case Resolution:</strong> Serving as the Tier-2 technical support expert troubleshooting issues where learners cannot launch, progress, or complete courses.</li>
+                  <li><strong>Content Maintenance & Auditing:</strong> Regular reviews of course catalogs, retiring obsolete training, updating SCORM assets, and ensuring links/resources never break.</li>
+                  <li><strong>Cross-Functional Stakeholder Alignment:</strong> Daily 3P updates (Progress, Plans, Problems) with Google internal teams, instructional designers, and GBO leads.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>🏢 Key Stakeholders & Acronyms Decoded</h4>
+                <ul>
+                  <li><strong>GOC:</strong> Google Operations Center (Provides high-touch operational support across Google's core product lines).</li>
+                  <li><strong>GBO:</strong> Global Business Organization (Google's sales, account management, partnership, and marketing teams worldwide).</li>
+                  <li><strong>gTech Learning:</strong> Google Technical Services learning wing responsible for upskilling Googlers and external partners.</li>
+                  <li><strong>Intellum (formerly Exceed):</strong> The enterprise learning management system that powers Google Skillshop, Google Partner training, and internal portals.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="speaker-notes">
+              <h5>💡 Talking Script for Interviewers</h5>
+              <p>"In this role, I see myself as the operational backbone connecting instructional designers with thousands of GBO learners. When instructional designers create content, I ensure it is structured logically in Intellum, packaged cleanly, configured with the correct access rules, and monitored so that no learner experiences technical friction or unrecorded completions."</p>
+            </div>
+          </div>
+
+          <!-- SLIDE 2: What is an LMS & Intellum Platform -->
+          <div class="slide-content-pane" id="slide-2">
+            <div class="slide-header">
+              <span class="slide-category">Slide 02 &bull; The Platform Tech Stack</span>
+              <span class="slide-number">2 / 10</span>
+            </div>
+            <h2 class="slide-title">Demystifying LMS & The Intellum Platform Architecture</h2>
+            <p class="slide-subtitle">How enterprise learning management systems organize thousands of courses for global organizations.</p>
+
+            <div class="grid-3">
+              <div class="card">
+                <h4>📁 1. Collections</h4>
+                <p>The top-level catalog or digital library. Groups related topics together (e.g., <em>"GBO Onboarding 2026"</em> or <em>"Google Ads Certification Academy"</em>) for specific departments or job roles.</p>
+              </div>
+              <div class="card">
+                <h4>🛤️ 2. Learning Paths</h4>
+                <p>Curated, step-by-step curricula. Learners must complete activities sequentially or concurrently. Allows setting <strong>prerequisites</strong> (e.g., must pass Module 1 before unlocking Module 2).</p>
+              </div>
+              <div class="card">
+                <h4>🧩 3. Activities / Courses</h4>
+                <p>The individual learning units. An activity can be an e-Learning SCORM package, a video lesson, an instructor-led event (ILT), a web article, or an assessment/quiz.</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 16px;">
+              <div class="card">
+                <h4>👥 Audiences & Groups</h4>
+                <p>Rules that define <strong>who sees what</strong>. Intellum uses dynamic rules based on user attributes (e.g., Region: EMEA, Role: Account Strategist, Level: L3). Prevents unassigned learners from seeing confidential or irrelevant content.</p>
+              </div>
+              <div class="card">
+                <h4>🏅 Badges & Certifications</h4>
+                <p>Automated completion credentials awarded when all prerequisites, quizzes, and surveys within a Path or Activity meet minimum criteria (e.g., 80% passing score).</p>
+              </div>
+            </div>
+
+            <div class="pro-tip">
+              <strong>🔑 Interview Insight:</strong> If asked how Intellum differs from standard corporate LMSs like Cornerstone or Workday Learning: Intellum is built for high-engagement, customer-facing, and scalable partner learning (powers Google Skillshop) with modern UI and API-driven content feeds.
+            </div>
+          </div>
+
+          <!-- SLIDE 3: Course Building & Learning Paths -->
+          <div class="slide-content-pane" id="slide-3">
+            <div class="slide-header">
+              <span class="slide-category">Slide 03 &bull; Course Building & Path Creation</span>
+              <span class="slide-number">3 / 10</span>
+            </div>
+            <h2 class="slide-title">Step-by-Step: Building Courses & Learning Paths</h2>
+            <p class="slide-subtitle">The standard operational workflow from receiving raw assets to publishing live training.</p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h4>🏗️ The 5-Stage Publishing Workflow</h4>
+                <ol style="padding-left: 18px; line-height: 1.6; font-size: 0.9rem; color: var(--text-muted);">
+                  <li><strong>Asset Ingestion:</strong> Receive authored files (SCORM zip, MP4 videos, PDF guides, Google Slides) from instructional designers.</li>
+                  <li><strong>Metadata & Taxonomy Configuration:</strong> Input title, concise description, thumbnail image, estimated duration, language tags, and search keywords.</li>
+                  <li><strong>Completion Criteria Definition:</strong> Configure pass/fail triggers—e.g., "Must view 100% of slides", "Pass quiz with &ge; 80%", or "Attend live session".</li>
+                  <li><strong>Path Sequencing & Locking:</strong> Add activities into the Learning Path. Set prerequisite locks so learners cannot skip ahead without mastering core material.</li>
+                  <li><strong>Staging QA & Sandbox Verification:</strong> Test in a staging environment using a dummy learner profile across Chrome, Edge, and mobile before opening to production audiences.</li>
+                </ol>
+              </div>
+              <div class="card">
+                <h4>⚙️ Key Configuration Settings in Intellum</h4>
+                <ul>
+                  <li><strong>Enrollment Type:</strong> Open (Self-service catalog discovery) vs Mandatory / Assigned (automatically populated on learner dashboard).</li>
+                  <li><strong>Attempts & Retakes:</strong> Setting maximum allowed quiz attempts, passing thresholds, and whether previous answers are revealed.</li>
+                  <li><strong>Due Dates & Notifications:</strong> Setting relative deadlines (e.g., "Complete within 14 days of hire") and automated email reminders via Gmail.</li>
+                  <li><strong>Feedback Surveys:</strong> Appending a Level-1 evaluation survey at the end of the path to measure learner satisfaction.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="speaker-notes">
+              <h5>💡 Talking Script for Interviewers</h5>
+              <p>"When building learning paths, my priority is learner experience and data integrity. I make sure prerequisites are configured properly so learners aren't overwhelmed, completion triggers are tested thoroughly so credit is recorded automatically, and all metadata is tagged accurately so courses are easily discoverable."</p>
+            </div>
+          </div>
+
+          <!-- SLIDE 4: e-Learning Packages (SCORM, xAPI, HTML5) -->
+          <div class="slide-content-pane" id="slide-4">
+            <div class="slide-header">
+              <span class="slide-category">Slide 04 &bull; e-Learning Packages for Non-Coders</span>
+              <span class="slide-number">4 / 10</span>
+            </div>
+            <h2 class="slide-title">How Digital Training Communicates with an LMS</h2>
+            <p class="slide-subtitle">SCORM, xAPI, and HTML5 explained simply—no computer science degree required!</p>
+
+            <div class="grid-3">
+              <div class="card">
+                <h4>📦 SCORM 1.2</h4>
+                <p>The universal standard created in 2001. Very reliable, but has a small memory limit (4,096 characters of bookmarking data). Best for short, linear modules.</p>
+              </div>
+              <div class="card">
+                <h4>🚀 SCORM 2004</h4>
+                <p>The upgraded version. Supports complex branching, tracks detailed quiz interaction questions, and has 64,000 characters of memory (avoids bookmark loss in long courses).</p>
+              </div>
+              <div class="card">
+                <h4>🌐 xAPI / Tin Can</h4>
+                <p>Modern standard that tracks learning anywhere (mobile apps, VR simulations, external web tools) using simple activity statements: <em>"Actor did Verb on Object"</em>.</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 16px;">
+              <div class="card">
+                <h4>📄 The Magic File: <code>imsmanifest.xml</code></h4>
+                <p>Every SCORM package is a <strong>.ZIP file</strong>. Inside the root folder sits an XML blueprint file called <code>imsmanifest.xml</code>. It tells the LMS:
+                <br>&bull; What slides and HTML files exist
+                <br>&bull; Which page is the starting launch page (usually <code>index.html</code>)
+                <br>&bull; How the course passes scores and completion data back to Intellum.</p>
+              </div>
+              <div class="card">
+                <h4>🤝 The Two Core Handshake Commands</h4>
+                <p>When a learner takes an e-learning module, it talks to the LMS through JavaScript:
+                <br>&bull; <strong>LMSCommit() / Commit():</strong> "Hey LMS, save my progress/quiz score right now!"
+                <br>&bull; <strong>LMSFinish() / Terminate():</strong> "Hey LMS, I am closing the window, confirm you saved my final status!"
+                <br><em>If a learner closes the tab abruptly before LMSFinish executes, completion is lost!</em></p>
+              </div>
+            </div>
+
+            <div class="pro-tip">
+              <strong>🛠️ Troubleshooting Gold:</strong> When a SCORM zip fails to upload or throws an error in Intellum, 90% of the time the authoring tool zipped an outer folder instead of zipping the contents directly, meaning <code>imsmanifest.xml</code> is buried in a subfolder!
+            </div>
+          </div>
+
+          <!-- SLIDE 5: Content Maintenance & Version Control -->
+          <div class="slide-content-pane" id="slide-5">
+            <div class="slide-header">
+              <span class="slide-category">Slide 05 &bull; Content Maintenance & Auditing</span>
+              <span class="slide-number">5 / 10</span>
+            </div>
+            <h2 class="slide-title">Maintaining Content Structure & Version Updates</h2>
+            <p class="slide-subtitle">How to update training without corrupting historical completion records or breaking live links.</p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h4>🔄 The In-Place Update Protocol</h4>
+                <p>When gTech updates policy or slides in an existing course:</p>
+                <ul>
+                  <li><strong>Do NOT delete and recreate the course:</strong> Deleting destroys all historical compliance audits and completion timestamps for thousands of employees!</li>
+                  <li><strong>Upload as a New Version:</strong> Intellum allows uploading a revised SCORM zip over the existing activity.</li>
+                  <li><strong>Choose Versioning Behavior:</strong>
+                    <br>&bull; <em>"Grandfather Completed Learners":</em> Keep past completions intact; only new/in-progress learners see new material.
+                    <br>&bull; <em>"Force Retake":</em> Used exclusively for mandatory regulatory compliance updates where everyone must recertify.
+                  </li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>🧹 Catalog Hygiene & Maintenance Routines</h4>
+                <ul>
+                  <li><strong>Quarterly Content Audits:</strong> Identify courses with zero activity over 6+ months or courses with feedback scores below 3.5/5.0.</li>
+                  <li><strong>Broken Link Verification:</strong> Use automated link-checking tools or manual sampling to ensure external Google Docs, Drive resources, or internal tools haven't changed URLs.</li>
+                  <li><strong>Archival vs Deletion:</strong> Deprecate obsolete courses by unassigning them from active collections and tagging them as <code>[ARCHIVED]</code> so historical records remain queryable.</li>
+                  <li><strong>Change Log Documentation:</strong> Maintain a shared Google Sheet tracking date, version number, author, and specific changes made.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="speaker-notes">
+              <h5>💡 Talking Script for Interviewers</h5>
+              <p>"I treat content maintenance with the same discipline as database administration. When replacing an e-learning asset, I always verify whether current in-progress learners will be impacted. I test the new package in a sandbox, review the manifest version tag, and communicate any required retakes clearly to program leads beforehand."</p>
+            </div>
+          </div>
+
+          <!-- SLIDE 6: 5-Step Technical Troubleshooting Protocol -->
+          <div class="slide-content-pane" id="slide-6">
+            <div class="slide-header">
+              <span class="slide-category">Slide 06 &bull; Technical Case Management</span>
+              <span class="slide-number">6 / 10</span>
+            </div>
+            <h2 class="slide-title">The 5-Step LMS Technical Troubleshooting Protocol</h2>
+            <p class="slide-subtitle">Your structured framework to solve any Intellum support ticket with speed and precision.</p>
+
+            <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+              <div style="display: flex; gap: 16px; margin-bottom: 12px; align-items: center;">
+                <div style="background: var(--primary); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700;">1</div>
+                <div><strong>Step 1: Reproduce & Gather Context</strong> — Request learner email, exact course URL, screenshot of error, browser version, and OS. Test the exact same link in Chrome Incognito mode.</div>
+              </div>
+              <div style="display: flex; gap: 16px; margin-bottom: 12px; align-items: center;">
+                <div style="background: var(--primary); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700;">2</div>
+                <div><strong>Step 2: Isolate the Fault Domain</strong> — Determine if the issue is: (A) User environment (browser cache, popup blocker, third-party cookies), (B) LMS platform configuration (audience rules, prerequisites, enrollment status), or (C) Content package bug (SCORM API failure, broken script).</div>
+              </div>
+              <div style="display: flex; gap: 16px; margin-bottom: 12px; align-items: center;">
+                <div style="background: var(--primary); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700;">3</div>
+                <div><strong>Step 3: Inspect Browser Console (DevTools F12)</strong> — Open browser developer tools. Look at the <em>Console tab</em> for red JavaScript errors (e.g., <code>Uncaught TypeError</code>) and the <em>Network tab</em> for red 404 (file missing) or 403 (forbidden) HTTP status codes.</div>
+              </div>
+              <div style="display: flex; gap: 16px; margin-bottom: 12px; align-items: center;">
+                <div style="background: var(--primary); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700;">4</div>
+                <div><strong>Step 4: Resolve or Escalate</strong> — If configuration: fix Intellum audience/prerequisite setting. If user: guide them through clearing site cache or disabling ad blockers. If content bug: test in SCORM Cloud and escalate to instructional designer with exact error logs.</div>
+              </div>
+              <div style="display: flex; gap: 16px; align-items: center;">
+                <div style="background: var(--primary); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700;">5</div>
+                <div><strong>Step 5: Document & Root Cause Analysis (RCA)</strong> — Close ticket with a clear, polite explanation to the user. Log the root cause in the ticketing knowledge base to prevent future duplicate tickets.</div>
+              </div>
+            </div>
+
+            <div class="speaker-notes">
+              <h5>💡 Talking Script for Interviewers</h5>
+              <p>"Whenever I receive a ticket, I never guess or blame the user. I follow a structured diagnostic triage: I reproduce the issue in an isolated environment, check permissions and browser network logs, and isolate whether it's an LMS setup issue, a content packaging flaw, or a local client restriction."</p>
+            </div>
+          </div>
+
+          <!-- SLIDE 7: Top 6 Support Tickets & Solutions -->
+          <div class="slide-content-pane" id="slide-7">
+            <div class="slide-header">
+              <span class="slide-category">Slide 07 &bull; Common Intellum Case Scenarios</span>
+              <span class="slide-number">7 / 10</span>
+            </div>
+            <h2 class="slide-title">Top 6 Intellum Support Cases & Exact Resolutions</h2>
+            <p class="slide-subtitle">Master these real-world ticket scenarios to ace the technical case questions in your interview.</p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h4>🔴 Ticket 1: "Completed course, but shows Incomplete"</h4>
+                <p><strong>Root Cause:</strong> Learner exited browser tab without clicking the final "Submit" or "Finish" button, preventing <code>LMSCommit()</code>; or third-party cookie blocking blocked the SCORM session.</p>
+                <p><strong>Fix:</strong> Check Intellum completion logs. If quiz passed in logs, manually mark complete in Intellum admin backend; advise learner to use the in-course Exit button next time.</p>
+              </div>
+              <div class="card">
+                <h4>⚪ Ticket 2: "Course launches into a blank white screen"</h4>
+                <p><strong>Root Cause:</strong> Browser blocked mixed HTTP/HTTPS content; popup blocker blocked child window; or SCORM zip root was mispackaged (missing <code>index.html</code>).</p>
+                <p><strong>Fix:</strong> Check F12 Console for blocked iframe/CORS errors; verify SCORM package structure; verify learner allows popups from the Intellum domain.</p>
+              </div>
+              <div class="card">
+                <h4>🔒 Ticket 3: "Access Denied / Not Assigned Error"</h4>
+                <p><strong>Root Cause:</strong> Learner's profile attributes (cost center, region, business unit) do not match the Intellum Dynamic Audience criteria, or a prerequisite course is incomplete.</p>
+                <p><strong>Fix:</strong> Inspect learner's user profile in Intellum admin, verify audience rules, and check if upstream prerequisite course in the Learning Path is locked.</p>
+              </div>
+              <div class="card">
+                <h4>⏸️ Ticket 4: "Video freezes at 99% and won't finish"</h4>
+                <p><strong>Root Cause:</strong> The activity completion rule requires 100% video playback down to the millisecond; learner skipped forward or closed 2 seconds before the end credits.</p>
+                <p><strong>Fix:</strong> Adjust Intellum completion threshold from 100% to 95% in activity settings so end-credit drops do not trap learners.</p>
+              </div>
+            </div>
+
+            <div class="pro-tip">
+              <strong>⭐ Interview Cheat Code:</strong> Mention <strong>SCORM Cloud</strong>! "If an instructional designer insists their course works fine, I upload it to SCORM Cloud (the industry benchmark testing tool) to see the live debug log and prove whether the bug originates in the package or the LMS."
+            </div>
+          </div>
+
+          <!-- SLIDE 8: HTML & HTML5 for Non-Coders -->
+          <div class="slide-content-pane" id="slide-8">
+            <div class="slide-header">
+              <span class="slide-category">Slide 08 &bull; HTML & HTML5 for LMS Coordinators</span>
+              <span class="slide-number">8 / 10</span>
+            </div>
+            <h2 class="slide-title">HTML & HTML5 Knowledge Needed for This Role</h2>
+            <p class="slide-subtitle">You do not need to write full web apps! Here is exactly how LMS Coordinators use HTML daily.</p>
+
+            <div class="grid-3">
+              <div class="card">
+                <h4>1. Formatting Descriptions</h4>
+                <p>Styling course descriptions, announcements, and banners with clean tags: <code>&lt;h2&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>.</p>
+              </div>
+              <div class="card">
+                <h4>2. Embedding Video & Media</h4>
+                <p>Using HTML5 native media tags: <code>&lt;video controls src="..."&gt;</code> and embedding Google Drive/YouTube assets with responsive dimensions.</p>
+              </div>
+              <div class="card">
+                <h4>3. Iframe Embeds</h4>
+                <p>Embedding external surveys (Google Forms) or interactive simulations into Intellum pages using <code>&lt;iframe src="..." width="100%" height="600"&gt;</code>.</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 16px;">
+              <div class="card">
+                <h4>🔍 Spotting Common HTML Syntax Bugs</h4>
+                <ul>
+                  <li><strong>Unclosed Tags:</strong> Forgetting closing <code>&lt;/div&gt;</code> or <code>&lt;/p&gt;</code>, which causes the entire LMS page layout to break below that course!</li>
+                  <li><strong>Broken Links:</strong> Missing quotes or malformed URLs: <code>&lt;a href="https://..." target="_blank"&gt;Resource&lt;/a&gt;</code>.</li>
+                  <li><strong>Mixed Content Warnings:</strong> Using insecure <code>http://</code> links inside an <code>https://</code> Intellum page, which modern browsers automatically block.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>🛡️ Security: The <code>sandbox</code> & <code>allow</code> Attributes</h4>
+                <p>When embedding iframes in enterprise portals like Google, you must understand security:
+                <br>&bull; <code>allowfullscreen</code>: Allows video to maximize.
+                <br>&bull; <code>loading="lazy"</code>: Optimizes LMS page load speed.
+                <br>&bull; <code>target="_blank" rel="noopener noreferrer"</code>: Opens links safely in a new tab without exposing window control.</p>
+              </div>
+            </div>
+
+            <div class="speaker-notes">
+              <h5>💡 Talking Script for Interviewers</h5>
+              <p>"My HTML knowledge is practical and operations-focused. I know how to inspect course descriptions in code view to fix broken rendering caused by rich-text copy-pasting, properly embed responsive iframes for surveys, configure media tags, and use Chrome DevTools to locate broken asset references."</p>
+            </div>
+          </div>
+
+          <!-- SLIDE 9: Stakeholder Management & Daily Updates -->
+          <div class="slide-content-pane" id="slide-9">
+            <div class="slide-header">
+              <span class="slide-category">Slide 09 &bull; Stakeholders & Operations</span>
+              <span class="slide-number">9 / 10</span>
+            </div>
+            <h2 class="slide-title">Stakeholder Communication & The 3P Daily Update</h2>
+            <p class="slide-subtitle">How to manage expectations with gTech Learning teams, instructional designers, and GBO managers.</p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h4>📊 The 3P Daily Project Update Formula</h4>
+                <p>At Google Operations Center, clear, concise, asynchronous communication is valued. Always use the <strong>3P Model</strong>:</p>
+                <ul>
+                  <li><strong>Progress (Done):</strong> What was accomplished today (e.g., <em>"Uploaded and QA-tested Module 3 of GBO Sales Onboarding in Intellum Staging"</em>).</li>
+                  <li><strong>Plans (Next):</strong> What is scheduled next (e.g., <em>"Configure dynamic audience rules and set up completion certificate triggers by 2 PM tomorrow"</em>).</li>
+                  <li><strong>Problems / Blockers:</strong> Impediments needing help (e.g., <em>"Awaiting final SCORM asset for Module 4 from instructional design team; launch date at risk if not received by Thursday"</em>).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>🤝 Managing Difficult or Conflicting Requests</h4>
+                <ul>
+                  <li><strong>Intake Documentation:</strong> Never accept ad-hoc requests via chat without a ticket or request form capturing scope, target audience, due date, and prerequisites.</li>
+                  <li><strong>Managing Last-Minute Demands:</strong> When a stakeholder wants an immediate launch without testing: explain the risk to data integrity, offer an expedited QA checklist, and present trade-offs clearly.</li>
+                  <li><strong>Process Improvement (Continuous Improvement):</strong> If instructional designers frequently submit corrupted zips, create a 1-page "Pre-Flight Packaging Checklist" to eliminate errors at the source.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pro-tip">
+              <strong>💡 Interview Keyword:</strong> Google loves <strong>"Data-Driven Prioritization"</strong> and <strong>"Proactive Transparency"</strong>. If a project is falling behind, communicate immediately with options—never wait until the deadline has passed!
+            </div>
+          </div>
+
+          <!-- SLIDE 10: Cracking the Google Interview (STAR & Strategy) -->
+          <div class="slide-content-pane" id="slide-10">
+            <div class="slide-header">
+              <span class="slide-category">Slide 10 &bull; The Final Interview Playbook</span>
+              <span class="slide-number">10 / 10</span>
+            </div>
+            <h2 class="slide-title">Winning the Google Interview: The 3 Core Evaluation Pillars</h2>
+            <p class="slide-subtitle">Mastering the Google evaluation criteria to secure your offer.</p>
+
+            <div class="grid-3">
+              <div class="card">
+                <h4>1. Role-Related Knowledge (RRK)</h4>
+                <p>Can you explain Intellum, learning paths, SCORM standards, and ticket triage with confidence, clarity, and precision?</p>
+              </div>
+              <div class="card">
+                <h4>2. General Cognitive Ability (GCA)</h4>
+                <p>How do you approach ambiguous problems? Do you gather data, identify root causes, and build repeatable, scalable processes?</p>
+              </div>
+              <div class="card">
+                <h4>3. Googleyness & Culture</h4>
+                <p>Are you collaborative? Do you do the right thing for the user? Do you take ownership, navigate ambiguity, and welcome feedback?</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 16px;">
+              <h4>⭐ The STAR Response Architecture</h4>
+              <p>For every scenario question, structure your spoken answer in 90 seconds:</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
+                <div style="background: var(--card-bg); padding: 10px; border-radius: 6px; border-left: 3px solid var(--primary);">
+                  <strong>S - Situation (15s):</strong> Context, scale, and stakeholder goal.
+                </div>
+                <div style="background: var(--card-bg); padding: 10px; border-radius: 6px; border-left: 3px solid var(--warning);">
+                  <strong>T - Task (15s):</strong> The specific obstacle or ticket assigned to you.
+                </div>
+                <div style="background: var(--card-bg); padding: 10px; border-radius: 6px; border-left: 3px solid var(--success);">
+                  <strong>A - Action (45s):</strong> The exact diagnostic steps, tools used, and collaboration taken.
+                </div>
+                <div style="background: var(--card-bg); padding: 10px; border-radius: 6px; border-left: 3px solid var(--purple);">
+                  <strong>R - Result (15s):</strong> Metrics, ticket resolution, learner feedback, and long-term fix.
+                </div>
+              </div>
+            </div>
+
+            <div class="speaker-notes">
+              <h5>💡 Top 3 Questions to Ask Interviewers at the End</h5>
+              <p>1. "What are the common friction points or ticket types you currently see in Intellum supporting GBO teams?"<br>
+              2. "How does the training coordination team currently collaborate with gTech instructional designers during major quarterly launches?"<br>
+              3. "What does success look like for this role in the first 90 days?"</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Slide Controls Toolbar -->
+        <div class="slide-controls">
+          <button class="slide-btn" id="prevSlideBtn" onclick="changeSlide(-1)" disabled>
+            &larr; Previous Slide
+          </button>
+
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <select class="slide-jump-select" id="slideSelect" onchange="jumpToSlide(this.value)">
+              <option value="1">Slide 01: Executive Role Overview</option>
+              <option value="2">Slide 02: LMS & Intellum Platform Stack</option>
+              <option value="3">Slide 03: Course Building & Learning Paths</option>
+              <option value="4">Slide 04: e-Learning Packages (SCORM, xAPI, HTML5)</option>
+              <option value="5">Slide 05: Content Maintenance & Version Control</option>
+              <option value="6">Slide 06: 5-Step Technical Troubleshooting Protocol</option>
+              <option value="7">Slide 07: Top 6 Support Cases & Resolutions</option>
+              <option value="8">Slide 08: HTML & HTML5 for LMS Coordinators</option>
+              <option value="9">Slide 09: Stakeholder Management & 3P Updates</option>
+              <option value="10">Slide 10: Winning the Google Interview</option>
+            </select>
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;" id="slideIndicator">1 / 10</span>
+          </div>
+
+          <button class="slide-btn" id="nextSlideBtn" onclick="changeSlide(1)">
+            Next Slide &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: 4-DAY CRASH STUDY SCHEDULE         -->
+    <!-- ========================================== -->
+    <section id="schedule-view" class="view-section">
+      <div class="schedule-header">
+        <h2 style="font-size: 1.6rem; margin-bottom: 6px;">📅 4-Day Crash Study Schedule (Hour-by-Hour Blueprint)</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Follow this structured study roadmap to build complete confidence before your interview. Check off tasks as you finish them—your progress saves automatically in your browser!</p>
+        
+        <div style="margin-top: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <strong style="font-size: 0.9rem;">Your Study Progress:</strong>
+            <span id="progressPercent" style="color: var(--primary); font-weight: 800; margin-left: 6px;">0% Completed</span>
+          </div>
+          <button class="copy-btn" onclick="resetCheckboxes()">🔄 Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">
+            <span>Day 1: Foundations & The Intellum Platform Architecture</span>
+            <span class="day-badge badge-d1">Day 1 Focus</span>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Estimated: 4.5 Hours</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-1" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 1.0 &bull; Foundations</div>
+              <div class="task-name">Memorize the Google Operations Center (GOC) & GBO Context</div>
+              <div class="task-desc">Read Slides 1 and 2. Understand what Google Business Organization does and how gTech Learning produces training modules. Master why Intellum is Google's platform of choice.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-2" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 2.0 &bull; Terminology</div>
+              <div class="task-name">Master Intellum Hierarchy & Taxonomy</div>
+              <div class="task-desc">Memorize the core hierarchy: <em>Collections &rarr; Learning Paths &rarr; Activities/Courses &rarr; Components</em>. Understand Dynamic Audiences and role permissions. Review the Flashcards in Tab 7.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-3" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 3.0 &bull; Verbal Pitch</div>
+              <div class="task-name">Rehearse Your 60-Second Elevator Pitch 5 Times</div>
+              <div class="task-desc">Speak out loud using the copy box in the top cheat sheet. Practice sounding structured, calm, and process-driven. Never say "I have no experience"—say "I specialize in digital operations, QA, and structured technical problem solving."</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-4" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 4.0 - 4.5 &bull; Knowledge Audit</div>
+              <div class="task-name">Take the Flashcards Drill in Tab 7</div>
+              <div class="task-desc">Flip through all 16 flashcards until you can define SCORM, Intellum Paths, Dynamic Audiences, and LMSCommit without looking.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">
+            <span>Day 2: Course Building, Learning Paths & SCORM Packaging</span>
+            <span class="day-badge badge-d2">Day 2 Focus</span>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Estimated: 4.5 Hours</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-5" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 1.0 &bull; Curriculum Design</div>
+              <div class="task-name">Study Course & Learning Path Building Mechanics</div>
+              <div class="task-desc">Review Slide 3 and Chapter 3 in the Knowledge Manual. Understand prerequisite gating, sequential vs open navigation, completion criteria, and metadata tagging.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-6" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 2.0 &bull; Technical Standards</div>
+              <div class="task-name">Deep-Dive on SCORM 1.2 vs SCORM 2004 vs xAPI</div>
+              <div class="task-desc">Understand why SCORM 2004 is needed for long courses (64k suspend data vs 4k). Learn what <code>imsmanifest.xml</code> is and why zipping an outer folder causes upload failures.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-7" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 3.0 &bull; Content Versioning</div>
+              <div class="task-name">Master Content Maintenance & Version Updates</div>
+              <div class="task-desc">Review Slide 5. Learn how to update an e-learning package without wiping historical learner records or compliance timestamps. Master the difference between grandfathering and forced recertification.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-8" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 4.0 - 4.5 &bull; Knowledge Check</div>
+              <div class="task-name">Complete Questions 1 to 5 of the 15 STAR Q&As</div>
+              <div class="task-desc">Go to Tab 6 and rehearse the model answers for questions covering course building, Intellum structure, and versioning.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">
+            <span>Day 3: Technical Troubleshooting, Ticket Triage & HTML5</span>
+            <span class="day-badge badge-d3">Day 3 Focus</span>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Estimated: 5.0 Hours</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-9" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 1.0 &bull; Triage Protocol</div>
+              <div class="task-name">Memorize the 5-Step LMS Technical Troubleshooting Protocol</div>
+              <div class="task-desc">Review Slide 6. Practice reciting the 5 steps: 1. Reproduce in Incognito, 2. Isolate User vs LMS vs Content, 3. Inspect DevTools F12, 4. Resolve or Escalate, 5. RCA & Documentation.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-10" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 2.0 &bull; Hands-on Ticket Lab</div>
+              <div class="task-name">Solve All 5 Cases in the Interactive Ticket Lab</div>
+              <div class="task-desc">Go to Tab 4 (Ticket Lab). Practice troubleshooting each scenario: incomplete status, blank screen, access denied, video freeze, and missing assets. Read all feedback explanations.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-11" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 3.0 &bull; Hands-on HTML5</div>
+              <div class="task-name">Practice in the Interactive HTML5 Sandbox</div>
+              <div class="task-desc">Go to Tab 5 (HTML5 Sandbox). Test loading each preset. Fix the unclosed tags, practice editing video attributes, and understand how iframe embeds work in an LMS.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-12" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 4.0 - 5.0 &bull; Case Questions</div>
+              <div class="task-name">Rehearse STAR Q&As 6 through 11 (Technical Scenarios)</div>
+              <div class="task-desc">Practice answering technical interview questions using the STAR framework. Ensure you clearly mention browser DevTools, SCORM Cloud, and root cause analysis in your spoken answers.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">
+            <span>Day 4: Stakeholders, Googleyness & Full Mock Interview</span>
+            <span class="day-badge badge-d4">Day 4 Focus</span>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Estimated: 4.5 Hours</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-13" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 1.0 &bull; Stakeholder Management</div>
+              <div class="task-name">Master the 3P Daily Project Update & Cross-Functional Workflows</div>
+              <div class="task-desc">Review Slide 9. Practice delivering a 3P update (Progress, Plans, Problems) out loud. Learn how to handle delayed assets from instructional designers and urgent launch requests.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-14" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 2.0 &bull; Behavioral & Googleyness</div>
+              <div class="task-name">Rehearse STAR Q&As 12 through 15</div>
+              <div class="task-desc">Master the behavioral questions on process improvement, navigating ambiguity, prioritizing high ticket volumes, and demonstrating Googleyness.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-15" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 3.0 &bull; 10-Question Knowledge Exam</div>
+              <div class="task-name">Score 90%+ on the Interactive Mock Exam in Tab 7</div>
+              <div class="task-desc">Take the self-grading 10-question multiple-choice exam. Review any incorrect answers and re-test until you score 10/10.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <input type="checkbox" class="task-checkbox" id="task-16" onchange="updateProgress()">
+            <div class="task-content">
+              <div class="task-time">Hour 4.0 - 4.5 &bull; Final Polish</div>
+              <div class="task-name">Final Rehearsal & Questions for the Interviewer</div>
+              <div class="task-desc">Write down the top 3 intelligent questions to ask the interviewer. Review your pitch in the mirror. Rest well and enter the interview with calm authority!</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: COMPREHENSIVE KNOWLEDGE MANUAL     -->
+    <!-- ========================================== -->
+    <section id="guide-view" class="view-section">
+      <div class="guide-layout">
+        <!-- Sidebar Navigation -->
+        <div class="guide-sidebar">
+          <div class="guide-nav-title">Syllabus Chapters</div>
+          <a href="#ch1" class="guide-nav-item active">Ch 1: GOC, GBO & Role Scope</a>
+          <a href="#ch2" class="guide-nav-item">Ch 2: Intellum LMS Deep-Dive</a>
+          <a href="#ch3" class="guide-nav-item">Ch 3: Course & Path Building</a>
+          <a href="#ch4" class="guide-nav-item">Ch 4: SCORM, xAPI & Packaging</a>
+          <a href="#ch5" class="guide-nav-item">Ch 5: Technical Ticket Playbook</a>
+          <a href="#ch6" class="guide-nav-item">Ch 6: HTML & HTML5 Guide</a>
+          <a href="#ch7" class="guide-nav-item">Ch 7: Stakeholders & 3P Updates</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="guide-content">
+          <!-- CHAPTER 1 -->
+          <div class="guide-chapter" id="ch1">
+            <h3>🏢 Chapter 1: The Google Operations Center & GBO Ecosystem</h3>
+            <p>Welcome to the foundational blueprint for the <strong>Learning Systems Senior Associate - Training Coordinator (GBO)</strong> role at <strong>Google Operations Center (GOC)</strong>. To succeed in this interview, you must understand where this job sits within Google's operational structure.</p>
+            
+            <h4>What is the Google Operations Center (GOC)?</h4>
+            <p>Google Operations Center is Google's internal operational arm that delivers enterprise-grade operational services across Google products—including Google Ads, YouTube, Google Cloud, and internal employee enablement. GOC teams ensure that complex internal workflows, customer operations, and technical support run with high reliability and strict service level agreements (SLAs).</p>
+
+            <h4>What is GBO (Global Business Organization)?</h4>
+            <p>GBO is Google's massive global commercial and business organization. It includes sales teams, account executives, agency partners, customer success leads, and strategic partnership managers who drive revenue across Google Ads and Google Marketing Platform. GBO team members require constant, high-quality, up-to-date training on products, sales playbooks, compliance guidelines, and technical certification.</p>
+
+            <h4>Who is the gTech Learning Team?</h4>
+            <p><strong>gTech (Google Technical Services)</strong> provides technical support, operations, and solutions for Google's commercial products. The <strong>gTech Learning</strong> team authors and designs world-class training programs, digital curriculum, e-learning modules, and live training sessions. <em>You are the operational partner to gTech Learning</em>—they design the learning content, and you bring it to life inside Intellum, maintain its structure, manage its lifecycle, and troubleshoot technical issues when learners experience friction.</p>
+
+            <div class="pro-tip">
+              <strong>Key Mindset:</strong> You do not need to be an instructional designer or a software programmer. You are the <strong>learning systems operations specialist</strong> who ensures content architecture is flawless, audiences are properly targeted, tickets are resolved quickly, and data integrity is maintained.
+            </div>
+          </div>
+
+          <!-- CHAPTER 2 -->
+          <div class="guide-chapter" id="ch2">
+            <h3>⚙️ Chapter 2: The Intellum LMS Platform Deep-Dive</h3>
+            <p>Intellum (formerly known in the industry as Exceed LMS) is the enterprise learning platform selected by Google to power external and internal learning initiatives—most notably <strong>Google Skillshop</strong> (where millions of professionals earn Google Ads certifications) as well as internal Google partner and sales training programs.</p>
+
+            <h4>The Core Intellum Structural Hierarchy</h4>
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Intellum Object</th>
+                  <th>Definition & Role</th>
+                  <th>Practical Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Collections</strong></td>
+                  <td>The top-level catalog or digital bookshelf. Organizes content by theme, department, or initiative.</td>
+                  <td><em>"GBO New Hire Academy"</em> or <em>"2026 Privacy & Compliance Hub"</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Learning Paths</strong></td>
+                  <td>A curated, sequential journey composed of multiple activities. Allows setting prerequisite locks.</td>
+                  <td><em>"Search Ads Specialist Track (Steps 1 &rarr; 4)"</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Activities (Courses)</strong></td>
+                  <td>Individual learning modules. Can contain e-learning (SCORM), video, web links, or live events.</td>
+                  <td><em>"Understanding Smart Bidding Algorithms (SCORM 2004)"</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Components</strong></td>
+                  <td>The discrete elements inside an activity: video player, text block, quiz assessment, survey, or file download.</td>
+                  <td>A 10-question multiple-choice quiz component with an 80% passing threshold.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h4>Dynamic Audiences & Access Control</h4>
+            <p>One of Intellum's greatest strengths is its <strong>Dynamic Audience Engine</strong>. Instead of manually enrolling employees one by one, the LMS uses attribute-based rules synced with Google's human resources directory (LDAP/HRIS):</p>
+            <ul>
+              <li><strong>Attribute Filtering:</strong> Audiences are created using logic such as: <code>Department == "GBO" AND Region == "Americas" AND JobRole == "Account Strategist"</code>.</li>
+              <li><strong>Auto-Enrollment:</strong> When a new employee joins Google matching those attributes, Intellum automatically assigns the onboarding Learning Path to their dashboard.</li>
+              <li><strong>Access Visibility:</strong> Prevents unassigned or unauthorized users from viewing confidential training content.</li>
+            </ul>
+          </div>
+
+          <!-- CHAPTER 3 -->
+          <div class="guide-chapter" id="ch3">
+            <h3>🏗️ Chapter 3: Course Building & Learning Path Creation</h3>
+            <p>Building courses and learning paths is a core daily responsibility highlighted in the job description. Here is the exact end-to-end operational procedure:</p>
+
+            <h4>Step-by-Step Learning Path Creation</h4>
+            <ol style="padding-left: 20px; line-height: 1.8; font-size: 0.95rem;">
+              <li><strong>Intake & Asset Review:</strong> Review the training request submitted by gTech Learning. Verify that all assets (SCORM zip, video files, assessment questions, thumbnail image) are complete and adhere to file-size guidelines.</li>
+              <li><strong>Creating the Activity in Intellum:</strong> In the Intellum Admin Console, navigate to <em>Content &rarr; New Activity</em>. Enter Title, Description (formatted with clean HTML), Estimated Duration, and Tag Taxonomy.</li>
+              <li><strong>Uploading Digital Assets:</strong> Select activity type (e.g., E-Learning / SCORM). Upload the packaged zip. Confirm that Intellum unpacks the manifest and detects the launch file (<code>index.html</code>).</li>
+              <li><strong>Configuring Completion & Scoring Rules:</strong>
+                <br>&bull; <em>Passing Score:</em> Set minimum requirement (e.g., 80%).
+                <br>&bull; <em>Completion Trigger:</em> Choose whether completion is triggered by viewing all slides, passing the quiz, or receiving an <code>LMSCommit(cmi.core.lesson_status, "completed")</code> call.
+              </li>
+              <li><strong>Assembling the Learning Path:</strong> Create a new Learning Path. Add individual activities into the path in logical sequence. Enable <strong>Prerequisite Locks</strong>: Activity 2 remains locked until Activity 1 is marked "Completed".</li>
+              <li><strong>Publishing to Dynamic Audiences:</strong> Attach the completed Learning Path to the target Audience. Set enrollment to either Mandatory (appears on dashboard) or Elective (discoverable in catalog).</li>
+              <li><strong>QA Staging Verification:</strong> Log into a test student account. Walk through the entire path to verify that locks unlock properly, scores record accurately, and certificates generate upon completion.</li>
+            </ol>
+          </div>
+
+          <!-- CHAPTER 4 -->
+          <div class="guide-chapter" id="ch4">
+            <h3>📦 Chapter 4: e-Learning Standards & Packaging (SCORM, xAPI, HTML5)</h3>
+            <p>As a Learning Systems Senior Associate, you do not need to author e-learning modules in Articulate Storyline or Adobe Captivate yourself, but you <strong>must understand how these packages communicate with the LMS</strong> so you can troubleshoot errors when they fail.</p>
+
+            <h4>Comparison: SCORM 1.2 vs SCORM 2004 vs xAPI</h4>
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Standard</th>
+                  <th>Suspend Data (Memory)</th>
+                  <th>Key Strengths</th>
+                  <th>Common Failure Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SCORM 1.2</strong></td>
+                  <td>4,096 characters</td>
+                  <td>Universal compatibility; supported by 100% of LMS platforms.</td>
+                  <td>If course is long or has many quiz questions, suspend data overflows 4KB, causing bookmark progress to reset!</td>
+                </tr>
+                <tr>
+                  <td><strong>SCORM 2004 (3rd/4th Ed.)</strong></td>
+                  <td>64,000 characters</td>
+                  <td>Supports complex branching, question-level tracking, and vast bookmarking data.</td>
+                  <td>More strict XML manifest validation; fails to launch if manifest syntax has minor errors.</td>
+                </tr>
+                <tr>
+                  <td><strong>xAPI (Tin Can)</strong></td>
+                  <td>Unlimited (LRS-based)</td>
+                  <td>Tracks mobile, simulation, and external web experiences without requiring an active browser LMS session.</td>
+                  <td>Requires connection to an external Learning Record Store (LRS); network firewall blocking endpoint.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h4>Inside a SCORM ZIP: The Anatomy</h4>
+            <p>When you extract a SCORM package, you will see:</p>
+            <ul>
+              <li><code>imsmanifest.xml</code>: The table of contents. Defines title, organization, and all resource file paths.</li>
+              <li><code>index.html</code> (or <code>story.html</code>): The master launch file.</li>
+              <li><code>assets/</code> or <code>scormcontent/</code>: Folders containing images, MP4 videos, JavaScript libraries, and styling.</li>
+            </ul>
+          </div>
+
+          <!-- CHAPTER 5 -->
+          <div class="guide-chapter" id="ch5">
+            <h3>🛠️ Chapter 5: Technical Case Troubleshooting Playbook</h3>
+            <p>Troubleshooting cases on Intellum is one of the heaviest responsibilities on the job description. Here is your definitive diagnostic playbook for the top technical support tickets.</p>
+
+            <h4>The 5-Step Diagnostic Protocol</h4>
+            <ol style="padding-left: 20px; line-height: 1.8; font-size: 0.95rem;">
+              <li><strong>Step 1: Reproduce & Gather Context:</strong> Obtain user email, exact course URL, browser/OS version, and a screenshot. Attempt to reproduce using a test learner profile in Chrome Incognito mode.</li>
+              <li><strong>Step 2: Isolate the Fault Domain:</strong> Is it a User Environment issue (cache, popups, cookies)? An LMS Configuration issue (prerequisites, audience rules)? Or a Content Package bug (broken JavaScript, missing asset)?</li>
+              <li><strong>Step 3: Inspect Chrome DevTools (F12):</strong> Check the <em>Console tab</em> for red JavaScript exceptions and the <em>Network tab</em> for red 404 (Not Found) or 403 (Forbidden) HTTP responses.</li>
+              <li><strong>Step 4: Resolve or Escalate:</strong> Apply the fix in Intellum settings, or if it is a content bug, verify via SCORM Cloud and escalate to the gTech instructional designer with exact logs.</li>
+              <li><strong>Step 5: Document & Root Cause Analysis:</strong> Close the ticket with clear, professional instructions. Update internal support documentation so colleagues can resolve identical issues faster.</li>
+            </ol>
+          </div>
+
+          <!-- CHAPTER 6 -->
+          <div class="guide-chapter" id="ch6">
+            <h3>💻 Chapter 6: HTML & HTML5 Guide for LMS Coordinators</h3>
+            <p>The job description lists <em>"Basic HTML Coding & HTML5 Knowledge"</em> as a required skill. You do not need to build complex software—you need to understand how HTML structures web pages, embeds media, and formats course information.</p>
+
+            <h4>The 10 Essential HTML Tags You Must Know</h4>
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>HTML Tag</th>
+                  <th>Purpose in LMS</th>
+                  <th>Example Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;h1&gt;</code> to <code>&lt;h3&gt;</code></td>
+                  <td>Course and module section headers</td>
+                  <td><code>&lt;h2&gt;Module 1: Getting Started&lt;/h2&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;p&gt;</code></td>
+                  <td>Standard paragraph text for course descriptions</td>
+                  <td><code>&lt;p&gt;In this course you will learn...&lt;/p&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;a&gt;</code></td>
+                  <td>Hyperlinks to external guides, Drive docs, or resources</td>
+                  <td><code>&lt;a href="https://..." target="_blank"&gt;Read Guide&lt;/a&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;strong&gt;</code> / <code>&lt;em&gt;</code></td>
+                  <td>Bold and italic text for emphasis</td>
+                  <td><code>&lt;strong&gt;Important:&lt;/strong&gt; Complete by Friday.</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></td>
+                  <td>Bulleted and numbered lists for prerequisites and objectives</td>
+                  <td><code>&lt;ul&gt;&lt;li&gt;Objective 1&lt;/li&gt;&lt;/ul&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;img&gt;</code></td>
+                  <td>Course banners, logos, and instructional diagrams</td>
+                  <td><code>&lt;img src="banner.png" alt="Course Banner" width="100%"&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;iframe&gt;</code></td>
+                  <td>Embedding Google Forms surveys, external simulations, or slides</td>
+                  <td><code>&lt;iframe src="https://..." width="100%" height="500" allowfullscreen&gt;&lt;/iframe&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;video&gt;</code></td>
+                  <td>HTML5 native video player with playback controls</td>
+                  <td><code>&lt;video controls width="100%"&gt;&lt;source src="video.mp4" type="video/mp4"&gt;&lt;/video&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;div&gt;</code></td>
+                  <td>Container block used for styling layout sections or alert boxes</td>
+                  <td><code>&lt;div style="background:#f0f4f8; padding:15px;"&gt;...&lt;/div&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;span&gt;</code></td>
+                  <td>Inline container used for coloring specific words or badges</td>
+                  <td><code>&lt;span style="color:red;"&gt;Mandatory&lt;/span&gt;</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- CHAPTER 7 -->
+          <div class="guide-chapter" id="ch7">
+            <h3>📊 Chapter 7: Stakeholder Management & Daily Project Updates</h3>
+            <p>The job description specifically mentions: <em>"Provide daily project updates on ongoing setup and maintenance of content"</em> and <em>"Communicate directly with customers to assess and document their LMS-related requests."</em></p>
+
+            <h4>The 3P Daily Project Update Template</h4>
+            <p>At Google Operations Center, daily updates are crisp, structured, and focused on progress and blockers. Always format your daily project updates using the <strong>3P Model</strong>:</p>
+            <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 12px 0;">
+              <p><strong>Subject:</strong> [Daily Update] GBO Sales Onboarding Setup - [Date]</p>
+              <p><strong>Hi Team,</strong> here is today's daily setup and maintenance update:</p>
+              <p><strong>✅ PROGRESS (Completed Today):</strong><br>
+              &bull; Uploaded and QA-tested Module 1 & 2 SCORM 2004 packages in Intellum Staging.<br>
+              &bull; Configured Dynamic Audience rules targeting Americas GBO Account Strategists (1,450 learners).<br>
+              &bull; Resolved 4 tier-2 support cases regarding completion status on the Q3 Compliance track.</p>
+              
+              <p><strong>📅 PLANS (Scheduled for Tomorrow):</strong><br>
+              &bull; Assemble Learning Path sequential prerequisites and configure 80% passing certificate trigger.<br>
+              &bull; Conduct end-to-end sandbox walkthrough with gTech Learning project lead at 3 PM.</p>
+
+              <p><strong>⚠️ PROBLEMS (Blockers & Risks):</strong><br>
+              &bull; Module 3 SCORM asset is pending final sign-off from the legal review team. If not received by Wednesday 12 PM, publication may be delayed by 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: INTERACTIVE TICKET LAB             -->
+    <!-- ========================================== -->
+    <section id="simulator-view" class="view-section">
+      <div class="simulator-container">
+        <h2 style="font-size: 1.6rem; margin-bottom: 6px;">🛠️ Intellum Technical Ticket Troubleshooting Lab</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">Test your diagnostic instincts against real-world Google Operations Center support cases. Choose the best next action for each scenario to see instant evaluations and root cause explanations.</p>
+
+        <!-- TICKET 1 -->
+        <div class="ticket-card" id="sim-ticket-1">
+          <div class="ticket-meta">
+            <span class="ticket-badge badge-p1">Priority: P1 / High</span>
+            <span>Category: Completion Tracking</span>
+            <span>System: Intellum &bull; GBO Onboarding</span>
+          </div>
+          <div class="ticket-title">Ticket #4092: "I completed the 45-minute mandatory compliance course, but Intellum still says In Progress!"</div>
+          <div class="ticket-user-query">
+            "I spent 45 minutes finishing the Anti-Bribery course, passed the quiz with 90%, and now my manager says I am non-compliant because the LMS dashboard shows 'In Progress'. I refuse to take this entire course again! Please fix immediately." &mdash; Account Strategist, GBO EMEA
+          </div>
+          <p style="font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;">What is your immediate diagnostic step?</p>
+          <button class="option-btn" onclick="checkTicket(1, 'A')">A. Tell the user to retake the course in Mozilla Firefox with their cache cleared.</button>
+          <button class="option-btn" onclick="checkTicket(1, 'B')">B. Check Intellum backend activity logs to inspect <code>cmi.core.lesson_status</code> and quiz score timestamps; if verified passed, manually mark completed and explain how to exit properly.</button>
+          <button class="option-btn" onclick="checkTicket(1, 'C')">C. Delete the user's course enrollment and re-assign the course so they start fresh.</button>
+          <div class="ticket-feedback" id="feedback-1"></div>
+        </div>
+
+        <!-- TICKET 2 -->
+        <div class="ticket-card" id="sim-ticket-2">
+          <div class="ticket-meta">
+            <span class="ticket-badge badge-p2">Priority: P2 / Medium</span>
+            <span>Category: Launch & Display Bug</span>
+            <span>System: Intellum &bull; Skillshop Course</span>
+          </div>
+          <div class="ticket-title">Ticket #4105: "Course launches into a blank white window and spins forever"</div>
+          <div class="ticket-user-query">
+            "Whenever I click 'Start Course' on the new Search Ads module, a popup window opens with a totally blank white screen. Nothing loads even after waiting 10 minutes." &mdash; Partner Solutions Lead
+          </div>
+          <p style="font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;">What is the most effective diagnostic approach?</p>
+          <button class="option-btn" onclick="checkTicket(2, 'A')">A. Ask the user to press F12 (DevTools), check the Console tab for red JavaScript/CORS errors, and test if third-party cookies or popup blockers are active.</button>
+          <button class="option-btn" onclick="checkTicket(2, 'B')">B. Assume the Google internal network is down and ask them to try again tomorrow.</button>
+          <button class="option-btn" onclick="checkTicket(2, 'C')">C. Immediately edit the SCORM zip and delete the `imsmanifest.xml` file.</button>
+          <div class="ticket-feedback" id="feedback-2"></div>
+        </div>
+
+        <!-- TICKET 3 -->
+        <div class="ticket-card" id="sim-ticket-3">
+          <div class="ticket-meta">
+            <span class="ticket-badge badge-p2">Priority: P2 / Medium</span>
+            <span>Category: Access & Permissions</span>
+            <span>System: Intellum &bull; Dynamic Audiences</span>
+          </div>
+          <div class="ticket-title">Ticket #4118: "Getting 'Access Denied / Not Assigned' error when clicking course link"</div>
+          <div class="ticket-user-query">
+            "My team lead sent me a direct link to the 'Advanced Google Ads Bidding' course, but when I click it, Intellum displays '403 Forbidden: You do not have permission to access this activity'." &mdash; Associate Account Manager
+          </div>
+          <p style="font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;">How do you investigate this access issue?</p>
+          <button class="option-btn" onclick="checkTicket(3, 'A')">A. Grant the user Admin Superuser rights in Intellum so they can view all courses.</button>
+          <button class="option-btn" onclick="checkTicket(3, 'B')">B. Check the user's LDAP attributes (job role, region, department) against the course's Dynamic Audience rules and verify if any prerequisite activity in the path is incomplete.</button>
+          <button class="option-btn" onclick="checkTicket(3, 'C')">C. Tell the user the course has been permanently deleted from Google.</button>
+          <div class="ticket-feedback" id="feedback-3"></div>
+        </div>
+
+        <!-- TICKET 4 -->
+        <div class="ticket-card" id="sim-ticket-4">
+          <div class="ticket-meta">
+            <span class="ticket-badge badge-p3">Priority: P3 / Normal</span>
+            <span>Category: Media / Video Bug</span>
+            <span>System: Intellum Activity</span>
+          </div>
+          <div class="ticket-title">Ticket #4130: "Video lesson pauses at 99% and won't mark complete"</div>
+          <div class="ticket-user-query">
+            "I watched the entire 15-minute leadership video. The progress bar reached the end, but the next button stays greyed out and the activity status remains 'In Progress'." &mdash; Sales Manager
+          </div>
+          <p style="font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;">What is the root cause and sustainable fix?</p>
+          <button class="option-btn" onclick="checkTicket(4, 'A')">A. Intellum requires 100% video completion down to the exact millisecond; adjust activity completion settings to 95% threshold to account for end-credit drops.</button>
+          <button class="option-btn" onclick="checkTicket(4, 'B')">B. Tell the user their computer screen resolution is too low.</button>
+          <button class="option-btn" onclick="checkTicket(4, 'C')">C. Re-record the entire video in standard definition.</button>
+          <div class="ticket-feedback" id="feedback-4"></div>
+        </div>
+
+        <!-- TICKET 5 -->
+        <div class="ticket-card" id="sim-ticket-5">
+          <div class="ticket-meta">
+            <span class="ticket-badge badge-p1">Priority: P1 / High</span>
+            <span>Category: Content Versioning</span>
+            <span>System: Intellum &bull; Compliance</span>
+          </div>
+          <div class="ticket-title">Ticket #4145: "Instructional designer uploaded new course package, but learners still see the old version!"</div>
+          <div class="ticket-user-query">
+            "I updated our security module zip file in Intellum yesterday, but several employees are sending me screenshots showing the old 2025 version slides. Did Intellum fail to update?" &mdash; gTech Instructional Designer
+          </div>
+          <p style="font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;">What is causing this and how do you resolve it?</p>
+          <button class="option-btn" onclick="checkTicket(5, 'A')">A. The LMS database is corrupted; all user accounts must be reset.</button>
+          <button class="option-btn" onclick="checkTicket(5, 'B')">B. Learners have cached the old JavaScript/HTML files in their local browser cache, or their in-progress bookmark session is resuming from the old package; verify package version string and guide learners to do a hard refresh (Ctrl + F5).</button>
+          <button class="option-btn" onclick="checkTicket(5, 'C')">C. The instructional designer used the wrong font in Articulate Storyline.</button>
+          <div class="ticket-feedback" id="feedback-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: INTERACTIVE HTML5 SANDBOX          -->
+    <!-- ========================================== -->
+    <section id="sandbox-view" class="view-section">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size: 1.6rem; margin-bottom: 6px;">💻 Interactive HTML5 & LMS Embed Sandbox</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Practice viewing, editing, and debugging HTML directly. Click any preset button below to load real-world LMS templates, edit the code in the left box, and see the live result immediately on the right!</p>
+        
+        <div class="sandbox-presets">
+          <button class="preset-btn" onclick="loadSandboxPreset('banner')">Preset 1: Course Banner & Overview</button>
+          <button class="preset-btn" onclick="loadSandboxPreset('video')">Preset 2: HTML5 Video Embed</button>
+          <button class="preset-btn" onclick="loadSandboxPreset('iframe')">Preset 3: Responsive Iframe Embed</button>
+          <button class="preset-btn" onclick="loadSandboxPreset('debug')">Preset 4: Debug Broken Code Challenge</button>
+        </div>
+      </div>
+
+      <div class="sandbox-container">
+        <!-- Editor Pane -->
+        <div class="editor-pane">
+          <div class="pane-header">
+            <span>HTML Editor (Code View)</span>
+            <button class="copy-btn" onclick="copyToClipboard('htmlEditorArea', this)">📋 Copy Code</button>
+          </div>
+          <textarea class="code-editor" id="htmlEditorArea" oninput="renderSandbox()"></textarea>
+        </div>
+
+        <!-- Preview Pane -->
+        <div class="preview-pane">
+          <div class="pane-header">
+            <span>Live LMS Render (Learner View)</span>
+            <span style="font-size: 0.75rem; color: var(--success); font-weight: 700;">● Live Preview</span>
+          </div>
+          <div class="preview-box" id="htmlPreviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 6: 15 HIGH-YIELD STAR INTERVIEW Q&AS -->
+    <!-- ========================================== -->
+    <section id="interview-view" class="view-section">
+      <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.6rem; margin-bottom: 6px;">🎯 15 High-Frequency Interview Questions with Model STAR Answers</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Curated specifically for the <strong>Learning Systems Senior Associate - Training Coordinator (GBO)</strong> role at Google Operations Center. Rehearse these answers out loud using the STAR method.</p>
+        
+        <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="preset-btn" onclick="filterQA('all')">All Questions (15)</button>
+          <button class="preset-btn" onclick="filterQA('rrk')">Role-Related Knowledge (RRK)</button>
+          <button class="preset-btn" onclick="filterQA('tech')">Technical Troubleshooting</button>
+          <button class="preset-btn" onclick="filterQA('stakeholder')">Stakeholders & Googleyness</button>
+        </div>
+      </div>
+
+      <div class="qa-accordion" id="qaAccordion">
+
+        <!-- Q1 -->
+        <div class="qa-item" data-category="rrk">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Intro & RRK</span>
+              <span>1. "Tell me about yourself and why you are interested in this Learning Systems Senior Associate role."</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <p><strong>Winning Talking Strategy:</strong> Keep it under 90 seconds. Focus on operations, quality assurance, structured problem-solving, digital learning platforms, and customer-first support.</p>
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Spoken Response</div>
+                "I am an operations and systems specialist with a strong background in managing digital platforms, workflow execution, and technical user support. Over the course of my career, I've specialized in taking complex processes—such as digital content structuring, multi-step learning path creation, and technical support ticketing—and making them run smoothly and reliably at scale.<br><br>
+                I have hands-on experience working with digital learning systems, structuring curriculum paths, managing SCORM and HTML5 assets, and diagnosing root causes behind technical user friction like completion tracking failures and permission issues. When I saw this Learning Systems Senior Associate role supporting GBO on Intellum, it felt like the perfect fit. I thrive in fast-paced environments where precision, clear communication, and process improvement matter, and I am excited about the opportunity to partner with the gTech Learning team to empower Google's business teams globally."
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="qa-item" data-category="rrk">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Platform Knowledge</span>
+              <span>2. "What is an LMS and what is your understanding of the Intellum platform?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response</div>
+                "A Learning Management System is the enterprise infrastructure that hosts, organizes, tracks, and reports on learning programs across an organization. It manages everything from content delivery and user enrollment to compliance scoring and certification.<br><br>
+                My understanding of <strong>Intellum</strong> is that it is Google's chosen platform for high-scale learning—powering Google Skillshop externally and powering internal enablement programs across GBO. Unlike rigid legacy LMS platforms, Intellum is structured around modern, modular learning: top-level <em>Collections</em> that serve as catalog shelves, curated <em>Learning Paths</em> that sequence activities with prerequisite gates, discrete <em>Activities</em> (including SCORM e-learning, HTML5, video, and live events), and granular <em>Components</em>. Furthermore, Intellum uses a powerful Dynamic Audience Engine that syncs with employee directory attributes, ensuring learners automatically receive the right training based on their role, level, and region."
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="qa-item" data-category="rrk">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Course Building</span>
+              <span>3. "How do you build a Learning Path and what factors do you consider when sequencing courses?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> When creating a learning path for a global organization like GBO, the objective is to balance an intuitive learner journey with strict compliance tracking.<br>
+                <strong>Task:</strong> Build a multi-module path in Intellum that takes learners from foundational knowledge to advanced mastery while preventing skipping.<br>
+                <strong>Action:</strong> First, I review all uploaded activities to ensure metadata, duration, and completion triggers are configured. Second, I assemble the activities into the Learning Path and configure <em>Prerequisite Locks</em>—ensuring foundational courses must be completed before advanced modules unlock. Third, I set up the final completion credential (such as an automated badge or certificate) triggered by passing the final assessment with the required score (e.g. 80%). Finally, I verify the path in staging using a test learner account across different devices and browsers before assigning it to the target Dynamic Audience.<br>
+                <strong>Result:</strong> This guarantees high completion rates, eliminates learner confusion, and ensures accurate data reporting for leadership.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="qa-item" data-category="tech">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Troubleshooting Case</span>
+              <span>4. "A learner submits a ticket stating they completed a required course, but Intellum still shows 'In Progress'. How do you troubleshoot this?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> An employee reaches out frustrated because a mandatory compliance course shows 'In Progress' despite them passing the final quiz.<br>
+                <strong>Task:</strong> Investigate the root cause, determine if credit was earned, and resolve the ticket while educating the user.<br>
+                <strong>Action:</strong> I immediately inspect the backend activity audit logs in Intellum. I examine the SCORM data tracking parameters—specifically looking at <code>cmi.core.lesson_status</code> and <code>cmi.core.score.raw</code>. If the log shows they passed the quiz but the status didn't commit, it usually indicates they closed the browser tab abruptly before the <code>LMSCommit()</code> or <code>LMSFinish()</code> API call executed, or a browser third-party cookie blocker interrupted the session. Because the backend log confirms they achieved the passing score, I manually update their record to 'Completed' so their compliance is recognized. I then reply politely, confirming their status is resolved and advising them to always click the course's internal 'Exit' button to allow data to save properly.<br>
+                <strong>Result:</strong> The learner's compliance is restored immediately without forcing a retake, and the root cause is documented.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="qa-item" data-category="tech">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Troubleshooting Case</span>
+              <span>5. "A course launches into a blank white screen for learners. What steps do you take to identify the root cause?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> Learners report that clicking 'Start' on an e-learning module opens a popup window that remains completely blank.<br>
+                <strong>Task:</strong> Systematically isolate the issue across client browser, LMS configuration, and content packaging.<br>
+                <strong>Action:</strong> I follow my 5-step triage framework:
+                <br>1. I attempt to reproduce the issue in Chrome Incognito mode to bypass local browser cache and extensions.
+                <br>2. I open Chrome Developer Tools (F12) to inspect the <em>Console tab</em> for red JavaScript exceptions (e.g., cross-origin framing blocks or mixed content warnings where HTTP assets are called inside HTTPS).
+                <br>3. In the <em>Network tab</em>, I check for HTTP 404 errors indicating that a launch file (like <code>index.html</code>) is missing from the package root.
+                <br>4. If the console reveals a broken package structure, I test the zip in <strong>SCORM Cloud</strong>. If it fails there too, I contact the instructional designer with the exact error log and file path so they can repackage it.<br>
+                <strong>Result:</strong> The exact point of failure is identified within minutes, preventing hours of guesswork.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="qa-item" data-category="rrk">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">SCORM Standards</span>
+              <span>6. "How do you explain the difference between SCORM 1.2 and SCORM 2004 to a non-technical stakeholder?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response</div>
+                "I explain it using a simple travel suitcase analogy:<br><br>
+                <strong>SCORM 1.2</strong> is like a small carry-on bag with a strict 4,096-character limit of bookmarking memory. It's universally supported and works great for short, straightforward courses. But if a course is long or has 50 quiz questions, that suitcase overflows, and when the learner returns, their progress is lost.<br><br>
+                <strong>SCORM 2004</strong> is like a full-size checked luggage with 64,000 characters of memory. It allows us to track question-level interactions, support complex branching paths, and ensure learners can leave a long course and resume right where they left off without losing a single slide."
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="qa-item" data-category="rrk">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Content Maintenance</span>
+              <span>7. "How do you maintain content structure and manage course version updates without wiping learner progress?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> A high-enrollment GBO sales course requires an update due to a product policy change, but thousands of employees have already completed it.<br>
+                <strong>Task:</strong> Update the digital asset in Intellum without resetting historical completion timestamps or breaking audit trails.<br>
+                <strong>Action:</strong> I never delete and recreate an activity, as that destroys historical data. Instead, I use Intellum's in-place versioning. I upload the updated SCORM package as a revised version. I configure version settings to 'Grandfather Completed Learners', which preserves completed records while serving the updated version to newly enrolled or in-progress users. I test the package in staging first to ensure suspend_data doesn't crash existing bookmarks, and I maintain a changelog document recording the date, version number, author, and summary of changes.<br>
+                <strong>Result:</strong> The course is seamlessly refreshed with zero disruption to compliant learners and 100% audit integrity.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="qa-item" data-category="tech">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">HTML & HTML5</span>
+              <span>8. "Tell me about your experience with HTML and HTML5. How is basic HTML relevant to this LMS role?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response</div>
+                "My experience with HTML and HTML5 is practical and operations-focused. In an LMS environment, HTML is essential in three main areas:<br><br>
+                First, <strong>Content Formatting & Clean Layouts:</strong> When instructional designers copy text from Google Docs into the LMS rich-text editor, it often brings messy inline styles. I switch to HTML code view to clean up paragraph tags, heading tags, lists, and banners so course pages render cleanly and responsively across desktop and mobile.<br><br>
+                Second, <strong>Embedding Media & Iframes:</strong> I frequently embed external feedback surveys (like Google Forms), video players, or interactive modules using <code>&lt;iframe&gt;</code> and HTML5 <code>&lt;video&gt;</code> tags. I know how to configure attributes like <code>allowfullscreen</code>, <code>width="100%"</code>, and secure HTTPS references.<br><br>
+                Third, <strong>Troubleshooting Syntax Bugs:</strong> I know how to spot unclosed tags (like a missing <code>&lt;/div&gt;</code>) which can break page formatting, fix broken relative links, and inspect network calls using browser developer tools."
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="qa-item" data-category="stakeholder">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Project Management</span>
+              <span>9. "How do you provide daily project updates to cross-functional stakeholders like gTech Learning?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response</div>
+                "I rely on the <strong>3P Model: Progress, Plans, and Problems</strong>. In fast-paced Google environments, stakeholders don't have time for long narrative emails; they need concise, actionable clarity.<br><br>
+                In my daily update, under <strong>Progress</strong>, I detail what was launched, uploaded, or QA-tested today with specific course names and numbers. Under <strong>Plans</strong>, I outline what is scheduled for tomorrow. Under <strong>Problems / Blockers</strong>, I proactively raise any impediment—such as a missing asset or pending review—along with its impact on the target launch date and my recommended solution. This ensures complete transparency and keeps projects moving without surprises."
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="qa-item" data-category="stakeholder">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Stakeholder Management</span>
+              <span>10. "Tell me about a time you handled an urgent request or an impatient stakeholder whose course release was delayed."</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> A regional sales director urgently needed an enablement course pushed live by 5 PM, but the SCORM package provided had broken navigation in Module 2.<br>
+                <strong>Task:</strong> Manage the stakeholder's urgency while protecting the learner experience and data integrity.<br>
+                <strong>Action:</strong> I immediately called the stakeholder to acknowledge the importance of the deadline and explain the specific risk: if launched as-is, learners would get stuck and completion data would fail to record. Instead of just saying 'no', I offered an actionable alternative: I expedited testing on Modules 1 and 3, worked directly with the authoring designer to replace the broken slide in Module 2 within two hours, and published the fully verified course first thing the following morning before business hours.<br>
+                <strong>Result:</strong> The course launched flawlessly, zero support tickets were generated, and the stakeholder commended our commitment to quality."
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="qa-item" data-category="stakeholder">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Volume Management</span>
+              <span>11. "How do you manage high ticket volumes during peak training rollout periods?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> During quarterly compliance rollouts, support ticket volumes can spike by 300%.<br>
+                <strong>Task:</strong> Maintain fast SLA response times without sacrificing troubleshooting accuracy.<br>
+                <strong>Action:</strong> I implement a 3-step triage strategy:
+                <br>1. <strong>Triage & Tagging:</strong> I categorize incoming tickets into buckets (Access/Permission, Browser/Cache, Completion Tracking, Content Bug).
+                <br>2. <strong>Pattern Recognition & Macro Responses:</strong> For recurring user-side issues (like browser cookie blocking), I draft clear, tested troubleshooting guides with screenshots to resolve cases rapidly.
+                <br>3. <strong>Root Cause Elimination:</strong> If 50 tickets report the same course bug, I don't just answer 50 tickets—I immediately flag the course setting in Intellum or collaborate with gTech to fix the root cause, stopping hundreds of future tickets at the source.<br>
+                <strong>Result:</strong> Ticket resolution times decrease by 40%, and SLAs are consistently met.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="qa-item" data-category="stakeholder">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Process Improvement</span>
+              <span>12. "Describe a time when you identified a recurring issue or inefficiency and implemented a process improvement."</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> Instructional designers frequently submitted SCORM packages where the zip file was packaged incorrectly (zipping an outer folder instead of root contents), causing upload errors and back-and-forth delays.<br>
+                <strong>Task:</strong> Eliminate package upload rejections and standardize the asset handoff workflow.<br>
+                <strong>Action:</strong> I created a 1-page visual 'Pre-Flight Packaging & QA Checklist' and a standardized intake template in Google Sheets. It guided designers to verify manifest placement, check passing score settings, and test in SCORM Cloud before handing off. I also held a 20-minute walkthrough session for the team.<br>
+                <strong>Result:</strong> Packaging upload errors dropped by over 80%, reducing course publishing turnaround from two days to under four hours.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="qa-item" data-category="stakeholder">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Googleyness & Ambiguity</span>
+              <span>13. "What would you do if a course is scheduled to launch tomorrow, but a critical technical bug prevents it from tracking completions?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response (STAR)</div>
+                <strong>Situation:</strong> A flagship onboarding course is scheduled for launch tomorrow morning, but evening testing reveals the quiz completion call fails to register in Intellum.<br>
+                <strong>Task:</strong> Prevent a defective launch while driving rapid resolution.<br>
+                <strong>Action:</strong> I immediately alert the gTech learning project lead with complete transparency. I provide the reproduction steps and console error log showing the SCORM API failure. Rather than simply stalling, I present two clear options: Option A—if the fix is simple, work with the authoring developer on an emergency hotfix within 2 hours; Option B—if the bug requires deeper re-authoring, temporarily launch the course with completion tied to a standalone Intellum native quiz component while the SCORM package is repaired.<br>
+                <strong>Result:</strong> This protects learner trust and data integrity while keeping leadership in control of the business decision.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="qa-item" data-category="stakeholder">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Googleyness</span>
+              <span>14. "How do you demonstrate 'Googleyness' in your daily work?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Model Response</div>
+                "To me, Googleyness is defined by four core behaviors:<br><br>
+                1. <strong>Doing the Right Thing for the User:</strong> In this role, that means treating every learner ticket with genuine empathy and urgency so their learning is never disrupted.<br>
+                2. <strong>Thriving in Ambiguity:</strong> When requirements change or unexpected platform glitches occur, I don't panic or point fingers. I gather data, diagnose the issue, and propose constructive solutions.<br>
+                3. <strong>Collaborative Humility:</strong> Actively listening to stakeholders, welcoming feedback, and sharing knowledge generously with teammates.<br>
+                4. <strong>Striving for Excellence & Continuous Improvement:</strong> Not settling for 'good enough', but constantly looking for ways to streamline workflows, eliminate manual friction, and build scalable processes."
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="qa-item" data-category="stakeholder">
+          <div class="qa-header" onclick="toggleQA(this)">
+            <div class="qa-question">
+              <span class="qa-tag">Closing Strategy</span>
+              <span>15. "What questions do you have for us?"</span>
+            </div>
+            <span class="qa-icon">▼</span>
+          </div>
+          <div class="qa-body">
+            <p><strong>Pro-Tip:</strong> Always have 2-3 thoughtful questions ready that demonstrate your deep operational interest in the role:</p>
+            <div class="star-block">
+              <div class="star-step">
+                <div class="star-label">Top 3 Questions to Ask</div>
+                1. "What are the most common technical ticket categories or friction points your team currently sees in Intellum supporting GBO learners?"<br>
+                2. "How does the training coordinator team collaborate with gTech instructional designers when planning major quarterly curriculum releases?"<br>
+                3. "What key metric or achievement would define a successful first 90 days for someone stepping into this role?"
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 7: FLASHCARDS & 10-QUESTION QUIZ      -->
+    <!-- ========================================== -->
+    <section id="flashcards-view" class="view-section">
+      <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.6rem; margin-bottom: 6px;">🎴 Rapid-Fire Flashcards & Knowledge Check Exam</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Click any flashcard to flip it and reveal the definition. Below the flashcards, take the 10-question self-grading quiz to test your readiness!</p>
+      </div>
+
+      <!-- Flashcards Grid -->
+      <div class="flashcard-grid">
+        <!-- 1 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>Intellum (Exceed)</h4>
+              <p>Click to reveal definition & role</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>Enterprise LMS Platform</strong><br>
+              The learning management system used by Google for Google Skillshop and internal GBO partner/sales training. Organizes training into Collections, Paths, and Activities.
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>Learning Path</h4>
+              <p>Click to reveal definition</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>Curated Learning Journey</strong><br>
+              A sequenced collection of activities and courses. Allows setting prerequisite rules where subsequent modules unlock only after preceding courses are completed.
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>SCORM 1.2 vs 2004</h4>
+              <p>Click to reveal key difference</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>Memory & Branching</strong><br>
+              SCORM 1.2 has a 4,096-character suspend data limit (risk of bookmark loss in long courses). SCORM 2004 offers 64,000 characters and advanced interaction tracking.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>imsmanifest.xml</h4>
+              <p>Click to reveal definition</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>The SCORM Blueprint</strong><br>
+              The mandatory XML file in the root directory of every SCORM package that defines course structure, resource files, and the launch file (index.html).
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>LMSCommit()</h4>
+              <p>Click to reveal definition</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>The Data Save Handshake</strong><br>
+              The JavaScript API call sent from the SCORM package to the LMS instructing it to persist current progress, score, and completion status to the database.
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>Dynamic Audiences</h4>
+              <p>Click to reveal definition</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>Rule-Based User Targeting</strong><br>
+              Automated user groups in Intellum governed by employee attributes (e.g. Region, Department, Role). Automatically assigns training to relevant employees.
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>SCORM Cloud</h4>
+              <p>Click to reveal definition</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>Industry Diagnostic Sandbox</strong><br>
+              The gold-standard third-party testing environment used by LMS administrators to isolate whether a course bug originates in the package or within the LMS.
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>3P Daily Update</h4>
+              <p>Click to reveal format</p>
+            </div>
+            <div class="flashcard-back">
+              <strong>Progress &bull; Plans &bull; Problems</strong><br>
+              The standard asynchronous project communication format used at Google Operations Center to keep cross-functional stakeholders aligned on content setup and launch milestones.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10-Question Knowledge Check Quiz -->
+      <div style="margin-top: 48px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px;">
+        <h3 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 8px;">📝 10-Question Comprehensive Readiness Exam</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">Test your grasp of all core topics. Submit your answers at the bottom to receive an instant score and detailed question review.</p>
+
+        <form id="quizForm" onsubmit="gradeQuiz(event)">
+          <!-- Quiz Q1 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">1. In Intellum's structural hierarchy, which object sits at the highest catalog level?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q1" value="A"> A. Component</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q1" value="B"> B. Collection</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q1" value="C"> C. Learning Path</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q1" value="D"> D. Activity</label>
+          </div>
+
+          <!-- Quiz Q2 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">2. What is the primary cause of bookmark/progress loss in lengthy SCORM 1.2 modules?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q2" value="A"> A. The package exceeds the 4,096-character limit for `suspend_data`.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q2" value="B"> B. The browser does not support HTML5 video.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q2" value="C"> C. Intellum requires SCORM packages to be under 10 megabytes.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q2" value="D"> D. The `imsmanifest.xml` file is missing its closing tag.</label>
+          </div>
+
+          <!-- Quiz Q3 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">3. When an e-learning zip package throws an upload error in Intellum, what is the most common authoring packaging mistake?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q3" value="A"> A. The zip file contains images larger than 1080p.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q3" value="B"> B. An outer wrapper folder was zipped instead of the root contents, burying `imsmanifest.xml` in a subfolder.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q3" value="C"> C. The package was created on an Apple Mac computer.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q3" value="D"> D. The course does not contain a passing quiz score.</label>
+          </div>
+
+          <!-- Quiz Q4 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">4. What is the first troubleshooting step when a learner reports a blank white screen upon launching a course?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q4" value="A"> A. Tell the user their computer hardware is unsupported.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q4" value="B"> B. Attempt to reproduce in Chrome Incognito mode and inspect F12 DevTools Console for errors.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q4" value="C"> C. Immediately delete the user's Google account.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q4" value="D"> D. Escalate directly to the VP of Engineering.</label>
+          </div>
+
+          <!-- Quiz Q5 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">5. How do you update an existing course's SCORM package without erasing the completion records of employees who already passed it?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q5" value="A"> A. Delete the activity and build a brand-new one with the same title.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q5" value="B"> B. Upload the revised package as a new version and configure version settings to 'Grandfather Completed Learners'.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q5" value="C"> C. Email all employees instructing them to retake the course anyway.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q5" value="D"> D. Change the course URL in the DNS server.</label>
+          </div>
+
+          <!-- Quiz Q6 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">6. In HTML, which tag is used to embed an external Google Form survey or external simulation into an LMS page?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q6" value="A"> A. `&lt;embed-code&gt;`</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q6" value="B"> B. `&lt;iframe&gt;`</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q6" value="C"> C. `&lt;window&gt;`</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q6" value="D"> D. `&lt;link rel="portal"&gt;`</label>
+          </div>
+
+          <!-- Quiz Q7 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">7. What does the "3P" daily project update acronym stand for?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q7" value="A"> A. Platform, People, Performance</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q7" value="B"> B. Progress, Plans, Problems</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q7" value="C"> C. Prioritization, Presentation, Production</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q7" value="D"> D. Project, Path, Package</label>
+          </div>
+
+          <!-- Quiz Q8 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">8. Which tool is considered the gold-standard independent diagnostic sandbox for testing SCORM packages outside of Intellum?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q8" value="A"> A. SCORM Cloud</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q8" value="B"> B. Google Classroom</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q8" value="C"> C. WinZip Validator</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q8" value="D"> D. Adobe Premiere</label>
+          </div>
+
+          <!-- Quiz Q9 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <p style="font-weight: 700; margin-bottom: 8px;">9. Why is `target="_blank"` used when adding an external resource link inside an LMS course description?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q9" value="A"> A. It turns the background color white.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q9" value="B"> B. It opens the linked document in a new tab so the learner does not lose their current LMS course session.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q9" value="C"> C. It encrypts the learner's password.</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q9" value="D"> D. It enables audio transcription.</label>
+          </div>
+
+          <!-- Quiz Q10 -->
+          <div style="margin-bottom: 20px; padding-bottom: 16px;">
+            <p style="font-weight: 700; margin-bottom: 8px;">10. In a Google STAR behavioral interview answer, what percentage of your speaking time should be devoted to the 'A' (Action) step?</p>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q10" value="A"> A. 10% (Brief mention)</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q10" value="B"> B. Approximately 50% (Focusing heavily on your specific diagnostic steps, decisions, and collaboration)</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q10" value="C"> C. 100% (Never describe situation or result)</label>
+            <label style="display: block; margin-bottom: 6px;"><input type="radio" name="q10" value="D"> D. Action is optional in Google interviews.</label>
+          </div>
+
+          <button type="submit" class="slide-btn" style="padding: 10px 24px; font-size: 0.95rem;">Submit Exam & View Score</button>
+        </form>
+
+        <div id="quizResultBox" style="display: none; margin-top: 20px; padding: 20px; border-radius: 8px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive JavaScript Engine -->
+  <script>
+    // Tab View Switching
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const targetSection = document.getElementById(viewName + '-view');
+      if (targetSection) targetSection.classList.add('active');
+
+      const clickedBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => 
+        b.getAttribute('onclick') && b.getAttribute('onclick').includes(viewName)
+      );
+      if (clickedBtn) clickedBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Slide Deck Functionality
+    let currentSlide = 1;
+    const totalSlides = 10;
+
+    function showSlide(slideNum) {
+      if (slideNum < 1) slideNum = 1;
+      if (slideNum > totalSlides) slideNum = totalSlides;
+      currentSlide = slideNum;
+
+      document.querySelectorAll('.slide-content-pane').forEach(p => p.classList.remove('active'));
+      const activePane = document.getElementById('slide-' + currentSlide);
+      if (activePane) activePane.classList.add('active');
+
+      document.getElementById('slideSelect').value = currentSlide;
+      document.getElementById('slideIndicator').innerText = currentSlide + ' / ' + totalSlides;
+      document.getElementById('slideProgressBar').style.width = (currentSlide / totalSlides * 100) + '%';
+
+      document.getElementById('prevSlideBtn').disabled = (currentSlide === 1);
+      document.getElementById('nextSlideBtn').disabled = (currentSlide === totalSlides);
+    }
+
+    function changeSlide(direction) {
+      showSlide(currentSlide + direction);
+    }
+
+    function jumpToSlide(num) {
+      showSlide(parseInt(num, 10));
+    }
+
+    // Keyboard navigation for slides
+    document.addEventListener('keydown', function(e) {
+      const slidesView = document.getElementById('slides-view');
+      if (slidesView && slidesView.classList.contains('active')) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+      }
+    });
+
+    // Theme Toggle
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      document.getElementById('themeBtn').innerText = newTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('lms_theme', newTheme);
+    }
+
+    // Init saved theme
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('lms_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').innerText = '☀️ Light';
+      }
+    })();
+
+    // Copy to clipboard helper
+    function copyToClipboard(elementId, btn) {
+      let text = '';
+      const el = document.getElementById(elementId);
+      if (el) {
+        text = el.value !== undefined ? el.value : el.innerText;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ Copied!';
+        setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+      });
+    }
+
+    // Schedule Checkbox Progress Tracker
+    function updateProgress() {
+      const checkboxes = document.querySelectorAll('.task-checkbox');
+      let checkedCount = 0;
+      const states = {};
+
+      checkboxes.forEach((cb, idx) => {
+        if (cb.checked) checkedCount++;
+        states['task_' + idx] = cb.checked;
+      });
+
+      const percent = Math.round((checkedCount / checkboxes.length) * 100);
+      document.getElementById('progressPercent').innerText = percent + '% Completed';
+      localStorage.setItem('lms_study_progress', JSON.stringify(states));
+    }
+
+    function loadSavedProgress() {
+      const saved = localStorage.getItem('lms_study_progress');
+      if (saved) {
+        try {
+          const states = JSON.parse(saved);
+          const checkboxes = document.querySelectorAll('.task-checkbox');
+          checkboxes.forEach((cb, idx) => {
+            if (states['task_' + idx] !== undefined) {
+              cb.checked = states['task_' + idx];
+            }
+          });
+          updateProgress();
+        } catch (e) {}
+      }
+    }
+
+    function resetCheckboxes() {
+      if (confirm('Reset your study progress to 0%?')) {
+        document.querySelectorAll('.task-checkbox').forEach(cb => cb.checked = false);
+        localStorage.removeItem('lms_study_progress');
+        updateProgress();
+      }
+    }
+
+    // Ticket Lab Troubleshooting Simulator
+    const ticketAnswers = {
+      1: {
+        correct: 'B',
+        feedback: '✅ <strong>Correct!</strong> In Intellum, you should always check the backend audit logs first. If the learner achieved the passing score in <code>cmi.core.score.raw</code> but closed the browser before <code>LMSFinish()</code> fired, you can verify their achievement and grant completion credit without forcing them to retake the course.'
+      },
+      2: {
+        correct: 'A',
+        feedback: '✅ <strong>Correct!</strong> Pressing F12 to inspect the DevTools Console reveals CORS errors, mixed content HTTP/HTTPS blocks, or popup blocker drops. Testing in Incognito isolates local browser extensions and cached scripts.'
+      },
+      3: {
+        correct: 'B',
+        feedback: '✅ <strong>Correct!</strong> Access Denied in Intellum almost always stems from Dynamic Audience attribute mismatches (e.g. user department or region differs from rule) or unmet upstream prerequisite gates in the Learning Path.'
+      },
+      4: {
+        correct: 'A',
+        feedback: '✅ <strong>Correct!</strong> Strict 100% video completion rules often trap users who exit during end credits. Lowering the threshold to 95% is standard best practice to accommodate natural user drop-off.'
+      },
+      5: {
+        correct: 'B',
+        feedback: '✅ <strong>Correct!</strong> When updating content, aggressive browser caching often serves stale JavaScript/HTML files from the user\'s local disk. Verifying the version tag and having users perform a hard refresh (Ctrl + F5) immediately resolves this.'
+      }
+    };
+
+    function checkTicket(ticketNum, choice) {
+      const feedbackDiv = document.getElementById('feedback-' + ticketNum);
+      const data = ticketAnswers[ticketNum];
+      feedbackDiv.style.display = 'block';
+
+      if (choice === data.correct) {
+        feedbackDiv.className = 'ticket-feedback feedback-correct';
+        feedbackDiv.innerHTML = data.feedback;
+      } else {
+        feedbackDiv.className = 'ticket-feedback feedback-wrong';
+        feedbackDiv.innerHTML = '❌ <strong>Not the Google Best Practice.</strong> Try again! Hint: Always consult audit logs and inspect DevTools before resetting or guessing.';
+      }
+    }
+
+    // HTML Sandbox Presets & Live Rendering
+    const sandboxPresets = {
+      banner: `<!-- Course Overview Banner & Objectives -->
+<div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #dadce0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+  <div style="background: linear-gradient(135deg, #1a73e8, #4285f4); color: white; padding: 24px;">
+    <span style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; text-transform: uppercase;">GBO Mandatory</span>
+    <h1 style="margin: 12px 0 6px 0; font-size: 22px;">Google Ads Bidding Foundations</h1>
+    <p style="margin: 0; font-size: 14px; opacity: 0.9;">Estimated Time: 35 Minutes &bull; Pass Mark: 80%</p>
+  </div>
+  
+  <div style="padding: 20px; color: #3c4043; line-height: 1.6;">
+    <h3 style="color: #202124; margin-bottom: 8px;">What You Will Learn:</h3>
+    <ul style="padding-left: 20px; margin-bottom: 16px;">
+      <li>How Smart Bidding uses machine learning signals</li>
+      <li>Target CPA vs Target ROAS bid strategies</li>
+      <li>Best practices for campaign conversion tracking</li>
+    </ul>
+
+    <div style="background: #e8f0fe; border-left: 4px solid #1a73e8; padding: 12px; border-radius: 4px; font-size: 13px;">
+      <strong>Note:</strong> You must complete all slides and pass the 10-question quiz to earn your certification badge.
+    </div>
+
+    <p style="margin-top: 16px; text-align: center;">
+      <a href="https://support.google.com" target="_blank" style="display: inline-block; background: #1a73e8; color: white; text-decoration: none; padding: 10px 24px; border-radius: 6px; font-weight: bold;">Launch Resource Guide &rarr;</a>
+    </p>
+  </div>
+</div>`,
+
+      video: `<!-- Native HTML5 Video Player with Controls -->
+<div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;">
+  <h3 style="color: #1a73e8; margin-bottom: 8px;">Lesson 2: Platform Overview Video</h3>
+  <p style="color: #5f6368; font-size: 14px; margin-bottom: 14px;">Watch the 1-minute overview below before proceeding to the quiz.</p>
+
+  <video controls width="100%" poster="https://via.placeholder.com/600x340/1a73e8/ffffff?text=Google+Ads+Training+Video" style="border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div style="margin-top: 12px; font-size: 12px; color: #5f6368; display: flex; justify-content: space-between;">
+    <span>Resolution: 1080p HD</span>
+    <span>Auto-completion enabled on 95% watch</span>
+  </div>
+</div>`,
+
+      iframe: `<!-- Responsive Embedded Iframe (Survey / Google Form) -->
+<div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;">
+  <div style="border: 1px solid #dadce0; border-radius: 8px; padding: 16px; background: #fafafa;">
+    <h3 style="color: #202124; margin-top: 0;">Course Feedback Survey</h3>
+    <p style="color: #5f6368; font-size: 13px;">Please complete the survey below to record your Level-1 course evaluation.</p>
+    
+    <div style="position: relative; overflow: hidden; width: 100%; padding-top: 56.25%; border-radius: 6px; border: 1px solid #e0e0e0;">
+      <iframe 
+        src="https://en.wikipedia.org" 
+        style="position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: 100%; height: 100%; border: none;"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <p style="font-size: 11px; color: #70757a; margin-top: 8px; text-align: right;">
+      Secure HTTPS Embedded Frame &bull; Responsive 16:9 Aspect Ratio
+    </p>
+  </div>
+</div>`,
+
+      debug: `<!-- BUG HUNT: Fix the 3 HTML errors in this code! -->
+<div style="background: #fff; padding: 16px; border: 1px solid red;">
+  <h2>Welcome to the Onboarding Module!
+  <p>Please click this link to open the policy doc:
+  <a href=https://policies.google.com target=_blank>Read Policy Guide
+  <br>
+  <img src="https://via.placeholder.com/150" alt=Google Logo
+</div>`
+    };
+
+    function loadSandboxPreset(presetName) {
+      const code = sandboxPresets[presetName] || '';
+      document.getElementById('htmlEditorArea').value = code;
+      renderSandbox();
+    }
+
+    function renderSandbox() {
+      const code = document.getElementById('htmlEditorArea').value;
+      document.getElementById('htmlPreviewBox').innerHTML = code;
+    }
+
+    // Interview Q&A Accordion & Filter
+    function toggleQA(headerEl) {
+      const item = headerEl.parentElement;
+      item.classList.toggle('open');
+    }
+
+    function filterQA(category) {
+      const items = document.querySelectorAll('.qa-item');
+      items.forEach(item => {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // 10-Question Quiz Grading Engine
+    function gradeQuiz(e) {
+      e.preventDefault();
+      const answerKey = {
+        q1: 'B',
+        q2: 'A',
+        q3: 'B',
+        q4: 'B',
+        q5: 'B',
+        q6: 'B',
+        q7: 'B',
+        q8: 'A',
+        q9: 'B',
+        q10: 'B'
+      };
+
+      let score = 0;
+      const total = 10;
+      const form = document.getElementById('quizForm');
+      const resultBox = document.getElementById('quizResultBox');
+
+      for (let i = 1; i <= total; i++) {
+        const selected = form['q' + i].value;
+        if (selected === answerKey['q' + i]) {
+          score++;
+        }
+      }
+
+      resultBox.style.display = 'block';
+      const pct = Math.round((score / total) * 100);
+
+      if (score >= 8) {
+        resultBox.style.background = 'var(--success-light)';
+        resultBox.style.border = '1px solid var(--success)';
+        resultBox.style.color = '#0b5321';
+        resultBox.innerHTML = `<h4>🎉 Fantastic Work! Score: ${score} / ${total} (${pct}%)</h4>
+        <p>You have demonstrated strong operational and technical command of the LMS, SCORM standards, troubleshooting workflows, and Google interview expectations. You are well prepared to crack this interview!</p>`;
+      } else {
+        resultBox.style.background = 'var(--warning-light)';
+        resultBox.style.border = '1px solid var(--warning)';
+        resultBox.style.color = '#925100';
+        resultBox.innerHTML = `<h4>⚠️ Score: ${score} / ${total} (${pct}%) &bull; Review Recommended</h4>
+        <p>Review the Knowledge Manual (Tab 3) and Slides (Tab 1), particularly on SCORM packaging, Intellum hierarchy, and DevTools troubleshooting, then try the exam again!</p>`;
+      }
+
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      showSlide(1);
+      loadSavedProgress();
+      loadSandboxPreset('banner');
+    });
+  </script>
+</body>
+</html>
